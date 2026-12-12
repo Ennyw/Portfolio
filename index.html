@@ -223,6 +223,76 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 
 @media (max-width:900px){.case{grid-template-columns:1fr}.case .side{order:-1}}
 @media (max-width:640px){.box{padding-left:calc(var(--cw)*2);padding-right:calc(var(--cw)*2)}.nav nav .k.hide-sm{display:none}}
+
+/* ===== phone-native layer ===== */
+@media (max-width:900px){.case{grid-template-columns:minmax(0,1fr)}}
+.dock{display:none}
+.stats b{font-variant-numeric:tabular-nums}
+@media (max-width:700px){
+  :root{--fs:14px;--lh:22px}
+  .wrap{padding:0 calc(var(--cw)*2)}
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .nav nav .k:not(#theme){display:none}
+  .nav .wrap{height:52px}
+  /* first screen = the field + whoami, with a nudge to scroll */
+  .field-wrap{position:sticky;top:0;z-index:0;height:100svh;margin-top:calc(var(--lh)*-1.5)}
+  #field{height:100svh;min-height:520px}
+  .hero>.term,.hero>.stats,.hero>.scrollme,.hero>.btns{position:relative;z-index:1}
+  .hero>.term{margin-top:-34svh;padding-top:calc(var(--lh)*2);background:linear-gradient(to bottom,transparent,var(--bg) calc(var(--lh)*2.2));margin-left:calc(var(--cw)*-2);margin-right:calc(var(--cw)*-2);padding-left:calc(var(--cw)*2);padding-right:calc(var(--cw)*2)}
+  .hero>.stats,.hero>.scrollme{background:var(--bg);margin-left:calc(var(--cw)*-2);margin-right:calc(var(--cw)*-2);padding-left:calc(var(--cw)*2);padding-right:calc(var(--cw)*2)}
+  .hero{padding-bottom:var(--lh)}
+  .hero>.scrollme{margin-top:0;padding-top:calc(var(--lh)*1.2)}
+  .hero>.stats{margin-top:0;padding-top:calc(var(--lh)*2)}
+  .hero>.term{padding-bottom:1px}
+  .field-hint{display:none}
+  .hero .btns{display:none}
+  .term .big{font-size:20px}
+  .scrollme{display:block;margin-top:calc(var(--lh)*1.2);color:var(--muted);text-align:center}
+  .scrollme b{display:block;color:var(--accent);animation:nudge 1.4s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateY(5px)}}
+  /* stats: label above, number big, counting up */
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--lh)*.6) 2ch;margin-top:calc(var(--lh)*2)}
+  .stats li{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:2px;border-top:1px dashed var(--line);padding-top:calc(var(--lh)*.4)}
+  .stats .dots{display:none}
+  .stats b{font-size:26px;line-height:1.1}
+  .stats .lbl{font-size:12px;line-height:1.4;color:var(--muted)}
+  .stats li:last-child{grid-column:1/-1}
+  section{padding-top:calc(var(--lh)*4)}
+  /* boxes: thinner sides */
+  .box{padding:var(--lh) calc(var(--cw)*1.6)}
+  .case{gap:var(--lh)}
+  .case h3{font-size:22px}
+  .tree li{padding-left:3ch;text-indent:-3ch}
+  .tree li::before{content:"├ "}.tree li:last-child::before{content:"└ "}
+  /* thumb-sized buttons */
+  .case .btns,.contact .btns{flex-direction:column;align-items:stretch;gap:8px}
+  .case .btns .k,.contact .btns .k{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 1.5ch;white-space:normal;text-align:left;border:1px solid var(--line)}
+  .case .btns .k.go,.contact .btns .k.go{border-color:var(--accent)}
+  /* screenshots develop as you scroll, no tapping */
+  .art{cursor:default}
+  .art canvas{transition:none}
+  .art .scan{transition:none;animation:none!important}
+  /* extra screenshots: swipe sideways */
+  .side .more{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:calc(var(--cw)*2);margin-right:calc(var(--cw)*-1.6);padding-right:calc(var(--cw)*1.6);scrollbar-width:none}
+  .side .more::-webkit-scrollbar{display:none}
+  .side .more>div{flex:0 0 78%;scroll-snap-align:start;min-width:0}
+  .swipe{font-size:11px;color:var(--faint);margin-top:4px}
+  /* man page + donut */
+  .obj{max-width:none}
+  #torus{touch-action:pan-y;aspect-ratio:1/0.7}
+  .man .hd span:nth-child(2){display:none}
+  /* bottom dock */
+  .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px calc(var(--cw)*1.5) calc(6px + env(safe-area-inset-bottom))}
+  .dock nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;font-size:12px;line-height:1.2;color:var(--muted)}
+  .dock a i{font-style:normal;font-weight:700;color:var(--faint)}
+  .dock a.on{color:var(--ink)}
+  .dock a.on i{color:var(--accent)}
+  .dock .bar{font-size:10px;line-height:1;color:var(--faint);white-space:pre;overflow:hidden;text-align:center;letter-spacing:-.04em}
+  .dock .bar b{color:var(--accent);font-weight:400}
+  footer .wrap{flex-direction:column}
+}
+@media (min-width:701px){.scrollme,.swipe,.ph-only{display:none}}@media (max-width:700px){.pc-only{display:none}}
 </style>
 </head>
 <body>
@@ -264,6 +334,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
       <a class="k go" href="#work">see my work &darr;</a>
       <a class="k" href="https://github.com/Ennyw/Ennyw/discussions/new?category=general" target="_blank" rel="noopener">get in touch &rarr;</a>
     </div>
+    <p class="scrollme" aria-hidden="true">scroll<b>&darr;</b></p>
 
     <ul class="stats rv" aria-label="In numbers">
       <li><span class="lbl">windows apps shipped that update themselves</span><span class="dots" aria-hidden="true"></span><b>2</b></li>
@@ -279,7 +350,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
     <p class="label rv"><span class="a">01</span> // selected work</p>
     <h2 class="sr">Work</h2>
     <pre class="blk rv" data-blk="WORK" aria-hidden="true"></pre>
-    <p class="intro rv">Two products, built end to end. Each started as a real problem someone described to me; I designed, built, tested and shipped both, from the interface down to the installer. The screens are rendered in ASCII from real screenshots. <span class="a">Hover or tap one to develop it.</span></p>
+    <p class="intro rv">Two products, built end to end. Each started as a real problem someone described to me; I designed, built, tested and shipped both, from the interface down to the installer. The screens are rendered in ASCII from real screenshots. <span class="a pc-only">Hover or tap one to develop it.</span><span class="a ph-only">Scroll and watch them develop.</span></p>
 
     <div class="box rv" data-title="kc :: kitchen check">
       <div class="case">
@@ -308,6 +379,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
             <div><div class="art" tabindex="0" role="button" aria-label="KC's sealed records" data-light="img/kc-records.png" data-dark="img/kc-records.png" style="aspect-ratio:1920/1230"></div><div class="art-cap"><span>records.png</span></div></div>
             <div><div class="art" tabindex="0" role="button" aria-label="KC's allergen matrix" data-light="img/kc-allergens.png" data-dark="img/kc-allergens.png" style="aspect-ratio:1920/1230"></div><div class="art-cap"><span>allergens.png</span></div></div>
           </div>
+          <p class="swipe" aria-hidden="true">&larr; swipe for more &rarr;</p>
         </div>
       </div>
     </div>
@@ -337,6 +409,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
             <div><div class="art" tabindex="0" role="button" aria-label="Maitre insights" data-light="img/maitre-insights.png" data-dark="img/maitre-insights.png" style="aspect-ratio:1360/1000"></div><div class="art-cap"><span>insights.png</span></div></div>
             <div><div class="art" tabindex="0" role="button" aria-label="Maitre regulars" data-light="img/maitre-regulars.png" data-dark="img/maitre-regulars.png" style="aspect-ratio:1360/900"></div><div class="art-cap"><span>regulars.png</span></div></div>
           </div>
+          <p class="swipe" aria-hidden="true">&larr; swipe for more &rarr;</p>
         </div>
       </div>
     </div>
@@ -397,6 +470,11 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 </div>
 </main>
 
+<div class="dock" aria-label="Sections">
+  <nav><a href="#top"><i>~</i>home</a><a href="#work"><i>01</i>work</a><a href="#about"><i>02</i>about</a><a href="#contact"><i>03</i>say hi</a></nav>
+  <div class="bar" id="dockbar" aria-hidden="true"></div>
+</div>
+
 <footer>
   <canvas id="fire" aria-hidden="true"></canvas>
   <div class="wrap">
@@ -455,7 +533,7 @@ F.ctx=F.cv.getContext('2d');
 F.mx=-999;F.my=-999;F.last=0;F.on=true;F.prev=0;
 function setupField(){
   var cv=F.cv,dpr=Math.min(devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
-  F.fs=w<640?6:w<1000?8:w<1700?9:10;F.lh=Math.round(F.fs*1.2);F.cw=charW(F.fs);
+  F.fs=w<700?7:w<1000?8:w<1700?9:10;F.port=w<700;F.lh=Math.round(F.fs*1.2);F.cw=charW(F.fs);
   F.cols=Math.max(10,Math.floor(w/F.cw));F.rows=Math.max(6,Math.floor(h/F.lh));
   cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
   F.ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -475,10 +553,19 @@ function setupField(){
   // the head stands in for the O: hair above the letters, chin on the baseline
   var top=Math.max(VH*0.08,(VH-H*2.7)/2),yb=top+H*0.95,x0=F.cols/2-tot/2;
   x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle='#000';
+  if(F.port){
+    // phone: a standing portrait, centred, with the whole name set big underneath
+    W=F.cols*0.3;H=W/0.78;top=VH*0.08;
+    x.font='900 100px '+BLACK;var nw=x.measureText('ELLIOT').width/100;fs=Math.min(F.cols*0.84/nw,VH*0.13/capR);x.font='900 '+fs+'px '+BLACK;
+    var nameW=x.measureText('ELLIOT').width;yb=Math.min(VH*0.62,top+H*2.4+fs*capR*1.15);
+    x.fillText('ELLIOT',F.cols/2-nameW/2,yb);
+    F.fig={hx:F.cols/2,hy:top+H/2,a:W/2,b:H/2,bottom:yb-fs*capR*1.12};
+  }else{
   x.fillText('ELLI',x0,yb);x.fillText('T',x0+wE+G+W+G,yb);
+  }
   var d=x.getImageData(0,0,F.cols,F.rows).data,n=F.cols*F.rows;F.mask=new Float32Array(n);
   for(var i=0;i<n;i++)F.mask[i]=d[i*4+3]/255;
-  F.fig={hx:x0+wE+G+W/2,hy:top+H/2,a:W/2,b:H/2};
+  if(!F.port)F.fig={hx:x0+wE+G+W/2,hy:top+H/2,a:W/2,b:H/2};
   // an off-screen canvas, one pixel per character cell, for the portrait
   if(!F.pc){F.pc=document.createElement('canvas');F.px=F.pc.getContext('2d',{willReadFrequently:true})}
   F.pc.width=F.cols;F.pc.height=F.rows;
@@ -578,7 +665,7 @@ var FR=' .,:;-=+*#%@█';
 function sampleFigure(lx,ly,blink,near,t){
   var cols=F.cols,rows=F.rows,P=F.px,n=cols*rows,D=F.D,A=F.A,R=F.R,dark=root.dataset.theme==='dark';
   P.setTransform(1,0,0,1,0,0);P.clearRect(0,0,cols,rows);P.setTransform(1,0,0,F.k,0,0);
-  drawFigure(P,F.fig,lx,ly,blink,near,t,F.VH+2);
+  drawFigure(P,F.fig,lx,ly,blink,near,t,F.fig.bottom||F.VH+2);
   var id=P.getImageData(0,0,cols,rows).data;
   for(var i=0;i<n;i++){
     var al=id[i*4+3]/255;
@@ -889,7 +976,7 @@ function stepFire(){
   var cols=H.cols,rows=H.rows,b=H.b,MAX=H.MAX,last=(rows-1)*cols,t=performance.now()/1000;
   for(var x=0;x<cols;x++){
     var base=24+12*(0.5+0.5*Math.sin(x*.07+t*.9))*(0.5+0.5*Math.sin(x*.023-t*.4));
-    var d=Math.abs(x-H.mx);if(d<10)base=Math.max(base,MAX-d*.6);
+    base*=0.55+0.45*(H.boost==null?1:H.boost);var d=Math.abs(x-H.mx);if(d<10)base=Math.max(base,MAX-d*.6);
     b[last+x]=Math.min(MAX,Math.round(base+(Math.random()-.5)*4));
   }
   for(var y=1;y<rows;y++)for(var x2=0;x2<cols;x2++){
@@ -993,6 +1080,57 @@ var bootDone=new Promise(function(res){
   setTimeout(function(){if(!touch)cards[0].focus({preventScroll:true})},50);
 });
 
+
+/* ---------- phone: everything follows the scroll ---------- */
+var PH=matchMedia('(max-width:700px)'),phone=PH.matches;
+PH.addEventListener&&PH.addEventListener('change',function(e){phone=e.matches;onScrollFx()});
+var dockLinks=[].slice.call(document.querySelectorAll('.dock a')),dockBar=document.getElementById('dockbar');
+var secs=dockLinks.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+var blks=[].slice.call(document.querySelectorAll('.blk'));
+var lastY=scrollY,sfx=false;
+if(matchMedia('(hover: none)').matches){
+  var fh=document.querySelector('.field-hint');if(fh)fh.textContent='scroll, or touch the field';
+  arts.forEach(function(el){var h=el.parentElement.querySelector('.hint')||(el.nextElementSibling&&el.nextElementSibling.querySelector('.hint'));if(h&&phone)h.textContent='scroll to develop'});
+}
+function clamp(v){return v<0?0:v>1?1:v}
+function onScrollFx(){
+  sfx=false;
+  var y=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh,dy=y-lastY;lastY=y;
+  // the donut spins with the scroll, on every screen
+  if(T.cols&&!T.drag){T.vB=Math.max(-.5,Math.min(.5,T.vB+dy*.0016));T.vA=Math.max(-.5,Math.min(.5,T.vA+dy*.0008))}
+  // the fire grows as you reach the end
+  H.boost=clamp(1-(max-y)/(vh*0.9));
+  // block headings wipe in with the scroll
+  blks.forEach(function(b){var r=b.getBoundingClientRect(),p=clamp((vh*0.95-r.top)/(vh*0.45));b.style.clipPath=reduce?'':'inset(0 '+((1-p)*100).toFixed(1)+'% 0 0)'});
+  if(!phone){var fw0=F.cv.parentElement;if(fw0){fw0.style.opacity='';fw0.style.visibility=''}arts.forEach(function(el){if(el._cv&&el._cv.style.clipPath){el._cv.style.clipPath='';el._sc&&(el._sc.style.cssText='')}});return}
+  // the field: a touch ripple that follows your thumb down the page, and the head looks down at the content
+  if(F.cols){var k=clamp(y/(vh*0.6)),t=performance.now();
+    F.mx=F.cols*(0.5+0.38*Math.sin(y*0.012));F.my=F.rows*(0.35+0.6*k);F.last=t;
+    F.gx=F.cols*(0.5+0.25*Math.sin(y*0.008));F.gy=F.rows*(0.6+1.4*k);F.glast=t}
+  var fw=F.cv.parentElement;if(fw){var fo=1-clamp(y/(vh*0.42));fw.style.opacity=fo.toFixed(3);fw.style.visibility=fo<0.01?'hidden':''}
+  // screenshots develop from ASCII to the real picture as they cross the screen
+  arts.forEach(function(el){if(!el._cv)return;var r=el.getBoundingClientRect();
+    var p=clamp((vh*0.82-r.top)/(vh*0.82-vh*0.25-r.height*0.35));
+    el._cv.style.clipPath='inset('+(p*100).toFixed(1)+'% 0 0 0)';
+    if(!el._sc)el._sc=el.querySelector('.scan');
+    if(el._sc){el._sc.style.top=(p*100)+'%';el._sc.style.opacity=p>0.01&&p<0.99?1:0}});
+  // bottom dock: which section, and how far down
+  var cur=0;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<vh*0.45)cur=i});
+  dockLinks.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+  if(dockBar){var n=24,f=Math.round(clamp(max>0?y/max:0)*n);dockBar.innerHTML='<b>'+'█'.repeat(f)+'</b>'+'░'.repeat(n-f)+' '+String(Math.round(clamp(max>0?y/max:0)*100)).padStart(3,' ')+'%'}
+}
+addEventListener('scroll',function(){if(!sfx){sfx=true;requestAnimationFrame(onScrollFx)}},{passive:true});
+addEventListener('resize',function(){requestAnimationFrame(onScrollFx)});
+// arts: on a phone the scroll does the developing, so taps don't fight it
+arts.forEach(function(el){el.addEventListener('click',function(e){if(phone){e.stopImmediatePropagation();el.classList.remove('open')}},true)});
+// numbers count up when they arrive
+[].forEach.call(document.querySelectorAll('.stats b'),function(b){
+  var m=b.textContent.match(/^(\D*)([\d,]+)(.*)$/);if(!m||reduce)return;
+  var target=+m[2].replace(/,/g,''),done=false;
+  var o=new IntersectionObserver(function(es){if(!es[0].isIntersecting||done)return;done=true;o.disconnect();var t0=performance.now();
+    (function f(now){var k=Math.min(1,(now-t0)/1100);k=1-Math.pow(1-k,3);b.textContent=m[1]+Math.round(target*k).toLocaleString('en-GB')+m[3];if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.6});
+  o.observe(b)});
+
 /* ---------- layout ---------- */
 var lastW=0;
 function layout(force){
@@ -1006,7 +1144,7 @@ function layout(force){
   [].forEach.call(document.querySelectorAll('.box'),frameBox);
 }
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout(false)},120)});
-function start(){themeChanged();layout(true);bootDone.then(typeIntro);requestAnimationFrame(loop);if(!reduce)requestAnimationFrame(fxLoop)}
+function start(){themeChanged();layout(true);onScrollFx();bootDone.then(typeIntro);requestAnimationFrame(loop);if(!reduce)requestAnimationFrame(fxLoop)}
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
 addEventListener('load',function(){[].forEach.call(document.querySelectorAll('.box'),frameBox)});
 })();
