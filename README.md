@@ -8,3 +8,5 @@ My portfolio, in two flavours:
 First-time visitors pick which one they want in a tiny "choose your visitor" game.
 
 Featured work: [KC — Kitchen Check](https://github.com/Ennyw/kc-kitchen-check) and Maitre.
+
+The open-source results on both pages come from `data/contributions.json`. A scheduled GitHub Action (`.github/workflows/update-contributions.yml`, every 6 hours or on demand) refreshes pull request statuses and release versions from the GitHub API and adds any new pull request I open on someone else's public repo. Vercel redeploys when it commits.

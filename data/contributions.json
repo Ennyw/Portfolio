@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-12T01:40:00Z",
+  "items": [
+    {
+      "title": "Midnight setup-compact Action",
+      "short": "cache the Compact compiler, not just the launcher",
+      "repo": "midnightntwrk/setup-compact-action",
+      "ref": "PR 30",
+      "pr": "midnightntwrk/setup-compact-action#30",
+      "url": "https://github.com/midnightntwrk/setup-compact-action/pull/30",
+      "desc": "The cache only kept the launcher, so CI downloaded the Compact compiler again on every run. The fix caches the compiler itself.",
+      "status": "open",
+      "detail": "awaiting review"
+    },
+    {
+      "title": "Aiken compiler formatter",
+      "short": "fmt: keep braces around fail/todo/trace",
+      "repo": "aiken-lang/aiken",
+      "ref": "PR 1488",
+      "pr": "aiken-lang/aiken#1488",
+      "url": "https://github.com/aiken-lang/aiken/pull/1488",
+      "desc": "The formatter dropped the braces around fail, todo and trace inside binary expressions, which changed what the code meant. The fix keeps them.",
+      "status": "open",
+      "detail": "awaiting review"
+    },
+    {
+      "title": "awesome-aiken list",
+      "short": "add aiken-budget-diff to the Aiken resources list",
+      "repo": "aiken-lang/awesome-aiken",
+      "ref": "PR 25",
+      "pr": "aiken-lang/awesome-aiken#25",
+      "url": "https://github.com/aiken-lang/awesome-aiken/pull/25",
+      "desc": "Adds the budget-diff Action to the community list of Aiken tools, so other Aiken developers can find it.",
+      "status": "open",
+      "detail": "awaiting review"
+    },
+    {
+      "title": "improve.blue: ML-DSA-44 verify",
+      "short": "mldsa44-verify: 4 speed records, 1.50x to 2.275x",
+      "repo": "Ryun1/improve.blue",
+      "ref": "PRs 83, 84, 87, 90",
+      "url": "https://github.com/Ryun1/improve.blue/pulls?q=is%3Apr+author%3AEnnyw",
+      "desc": "An open speed challenge for post-quantum signature checks. Four entries in C, each the record when it landed: 1.50x, 1.93x, 2.19x, then 2.275x. Others have since built on them.",
+      "status": "merged",
+      "detail": "4 records set",
+      "group": "Ryun1/improve.blue"
+    },
+    {
+      "title": "Aiken budget-diff",
+      "short": "aiken-budget-diff: test cost changes on every PR",
+      "repo": "Ennyw/aiken-budget-diff",
+      "ref": "my own tool",
+      "release": "Ennyw/aiken-budget-diff",
+      "url": "https://github.com/marketplace/actions/aiken-budget-diff",
+      "desc": "A GitHub Action that comments on every pull request with how each Aiken test's memory and CPU cost changed, so a costly change can't sneak in.",
+      "status": "live",
+      "detail": "on the Marketplace",
+      "version": "v0.2.0"
+    }
+  ]
+}
