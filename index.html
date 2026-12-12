@@ -16,8 +16,8 @@ try{if(/[?&]nerd/.test(location.search))localStorage.setItem('mode','nerd');else
 </script>
 <style>
 :root{
-  --bg:#f6f5f1;--bg2:#efede7;--ink:#1a1918;--ink2:#3d3c38;--muted:#8a8882;--faint:#b9b7b0;--line:#dad8d0;
-  --accent:#c96442;--on-accent:#fff;--ok:#3d7a52;
+  --bg:#f6f5f1;--bg2:#efede7;--ink:#1a1918;--ink2:#3d3c38;--muted:#6c6a64;--faint:#b9b7b0;--line:#dad8d0;
+  --accent:#b4532f;--on-accent:#fff;--ok:#3d7a52;
   --mono:"Cascadia Mono","Cascadia Code","JetBrains Mono",Consolas,"SFMono-Regular",Menlo,monospace;
   --fs:15px;--lh:24px;--cw:9px;--max:clamp(1120px,86vw,1560px);
   color-scheme:light;
@@ -134,7 +134,7 @@ section{padding-top:calc(var(--lh)*5)}
 .art-cap{display:flex;justify-content:space-between;gap:2ch;color:var(--muted);font-size:12px;margin-top:calc(var(--lh)*.25)}
 .art-cap .hint::before{content:"> "}
 .side .more{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--cw)*2);margin-top:var(--lh)}
-.side .more .art-cap{font-size:11px}
+.side .more .art-cap{font-size:12px}
 
 /* man page */
 .man{margin-top:calc(var(--lh)*2)}
@@ -233,6 +233,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .gh .open{color:var(--muted)}.gh .ok{color:var(--ok)}
 .gh .r .repo{display:block;color:var(--muted);font-size:12px}
 @media (max-width:700px){.gh .r{grid-template-columns:minmax(0,1fr) auto}.gh .r .num{display:none}}
+@media (pointer:coarse){.nav .k,.logo{min-height:44px;display:inline-flex;align-items:center}.btns .k{min-height:44px;display:inline-flex;align-items:center}footer .k{min-height:44px;display:inline-flex;align-items:center}}
 /* ===== phone-native layer ===== */
 @media (max-width:900px){.case{grid-template-columns:minmax(0,1fr)}}
 .dock{display:none}
@@ -285,7 +286,7 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
   .side .more{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:calc(var(--cw)*2);margin-right:calc(var(--cw)*-1.6);padding-right:calc(var(--cw)*1.6);scrollbar-width:none}
   .side .more::-webkit-scrollbar{display:none}
   .side .more>div{flex:0 0 78%;scroll-snap-align:start;min-width:0}
-  .swipe{font-size:11px;color:var(--faint);margin-top:4px}
+  .swipe{font-size:12px;color:var(--muted);margin-top:4px}
   /* man page + donut */
   .obj{max-width:none}
   #torus{touch-action:pan-y;aspect-ratio:1/0.7}
@@ -293,8 +294,8 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
   /* bottom dock */
   .dock{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px calc(var(--cw)*1.5) calc(6px + env(safe-area-inset-bottom))}
   .dock nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-  .dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;font-size:12px;line-height:1.2;color:var(--muted)}
-  .dock a i{font-style:normal;font-weight:700;color:var(--faint)}
+  .dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:44px;font-size:12px;line-height:1.2;color:var(--ink2)}
+  .dock a i{font-style:normal;font-weight:700;color:var(--muted)}
   .dock a.on{color:var(--ink)}
   .dock a.on i{color:var(--accent)}
   .dock .bar{font-size:10px;line-height:1;color:var(--faint);white-space:pre;overflow:hidden;text-align:center;letter-spacing:-.04em}
@@ -1174,7 +1175,7 @@ function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{
 var box=document.querySelector('.gh');if(!box||!window.fetch)return;
 var cls={open:'open',closed:'open',merged:'ok',live:'ok'};
 fetch('data/contributions.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
-  if(!d||!d.items||!d.items.length)return;
+  if(!d||!d.items)return;d.items=d.items.filter(function(i){return !i.hidden});if(!d.items.length)return;
   [].forEach.call(box.querySelectorAll('.r'),function(n){n.remove()});
   box.insertAdjacentHTML('beforeend',d.items.map(function(i){
     var num=i.pr?'#'+i.pr.split('#')[1]:i.version||(i.group?'#'+i.ref.replace(/[^0-9,]/g,'').split(',')[0]+'+':'');

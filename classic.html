@@ -20,7 +20,7 @@
 <style>
 /* ============ The Elliot Review: an editorial portfolio ============ */
 :root{
-  --paper:#f3eee4;--paper2:#ebe4d6;--ink:#16130f;--ink2:#2e2923;--mute:#6d655a;--faint:#9a9184;
+  --paper:#f3eee4;--paper2:#ebe4d6;--ink:#16130f;--ink2:#2e2923;--mute:#5f584e;--faint:#9a9184;
   --rule:#16130f;--hair:#cfc6b6;--red:#d0281f;--red-ink:#fff;--plate:#fff;
   --grain:.32;--blend:multiply;
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
@@ -351,6 +351,11 @@ h2.split.in .w{opacity:1;transform:none}
 @media(max-width:900px){.xfig h4,.xfig .how,.xfig .body,.coupon fieldset,.coupon .lines{grid-column:1/-1}.chain{grid-template-columns:repeat(4,minmax(0,1fr))}.chain button+button::before{display:none}}
 @media(prefers-reduced-motion:reduce){.letter svg.ring path,.note{transition:none}}
 
+/* ---------- review fixes: contrast in inverted blocks, touch targets ---------- */
+.contact .kicker{color:#f0503f}
+:root[data-theme=dark] .contact .kicker,:root[data-theme=dark] .contact h2 em,:root[data-theme=dark] .pull b{color:#b3241a}
+@media (pointer:coarse){.mast nav a{min-width:44px;justify-content:center}.mast nav a,.title{min-height:44px;display:inline-flex;align-items:center}.ibtn{width:44px;height:44px}.lnk{min-height:44px}.xbtn{min-height:44px}.coupon input[type=text]{min-height:44px}footer a{display:inline-block;padding:12px 0}}
+.log .axis{font-size:12px}
 /* ---------- results: open source ---------- */
 .results{margin-top:clamp(64px,8vw,112px)}
 .results h3{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);padding-bottom:12px;border-bottom:3px double var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -826,7 +831,7 @@ function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{
 var box=document.querySelector('.results');if(!box||!window.fetch)return;
 var L={open:'Open',merged:'Merged',closed:'Closed',live:'Live'};
 fetch('data/contributions.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
-  if(!d||!d.items||!d.items.length)return;
+  if(!d||!d.items)return;d.items=d.items.filter(function(i){return !i.hidden});if(!d.items.length)return;
   [].forEach.call(box.querySelectorAll('.res'),function(n){n.remove()});
   box.insertAdjacentHTML('beforeend',d.items.map(function(i){
     var det=i.status==='live'&&i.version?e(i.version)+' '+e(i.detail):e(i.detail);

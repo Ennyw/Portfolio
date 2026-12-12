@@ -1,5 +1,7 @@
 // Refreshes data/contributions.json from GitHub: PR states, the latest release
-// of my own tools, and any new pull request I open on someone else's repo.
+// of my own tools, and new pull requests I open on someone else's repo.
+// New ones are added hidden and only show on the site once merged; set "hidden": false
+// in data/contributions.json to show one earlier (and edit its title/desc if you like).
 // Runs in GitHub Actions (see .github/workflows/update-contributions.yml). No dependencies.
 import { readFile, writeFile } from 'node:fs/promises';
 
@@ -30,6 +32,8 @@ for (const it of data.items) {
     if (it.pr) {
       const [repo, n] = it.pr.split('#');
       Object.assign(it, prStatus(await gh(`repos/${repo}/pulls/${n}`)));
+      // auto-added PRs appear once merged and disappear if closed unmerged
+      if (it.auto) it.hidden = it.status !== 'merged';
     }
     if (it.release) {
       const rel = await gh(`repos/${it.release}/releases/latest`);
@@ -48,11 +52,13 @@ try {
     const key = `${repo}#${pr.number}`;
     if (known.has(key) || grouped.has(repo)) continue;
     const full = await gh(`repos/${repo}/pulls/${pr.number}`);
+    const st = prStatus(full);
+    if (st.status === 'closed') continue; // closed without merging: never shown
     data.items.unshift({
       title: repo.split('/')[1], short: pr.title, repo, ref: `PR ${pr.number}`, pr: key, url: pr.html_url,
-      desc: pr.title, ...prStatus(full), auto: true,
+      desc: pr.title, ...st, auto: true, hidden: st.status !== 'merged',
     });
-    console.log('added', key);
+    console.log('added', key, st.status === 'merged' ? '(shown)' : '(hidden until merged)');
   }
 } catch (e) { console.warn('search skipped', e.message); }
 
