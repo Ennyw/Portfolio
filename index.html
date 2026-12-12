@@ -224,6 +224,15 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 @media (max-width:900px){.case{grid-template-columns:1fr}.case .side{order:-1}}
 @media (max-width:640px){.box{padding-left:calc(var(--cw)*2);padding-right:calc(var(--cw)*2)}.nav nav .k.hide-sm{display:none}}
 
+
+.gh{margin-top:calc(var(--lh)*2)}
+.gh .r{display:grid;grid-template-columns:8ch minmax(0,1fr) auto;gap:0 2ch;padding:calc(var(--lh)*.25) 0;border-bottom:1px dashed var(--line);color:var(--ink2)}
+.gh .r:hover{background:var(--bg2)}
+.gh .r b{color:var(--ink);font-weight:700}
+.gh .r .s{white-space:nowrap}
+.gh .open{color:var(--muted)}.gh .ok{color:var(--ok)}
+.gh .r .repo{display:block;color:var(--muted);font-size:12px}
+@media (max-width:700px){.gh .r{grid-template-columns:minmax(0,1fr) auto}.gh .r .num{display:none}}
 /* ===== phone-native layer ===== */
 @media (max-width:900px){.case{grid-template-columns:minmax(0,1fr)}}
 .dock{display:none}
@@ -449,6 +458,15 @@ dialog video{display:block;width:100%;aspect-ratio:16/9;background:#000}
       <div class="row"><span class="dir">frontend/</span><span class="items"><span>typescript</span><span>javascript</span><span>react</span><span>vite</span><span>tailwind</span><span>html+css</span></span></div>
       <div class="row"><span class="dir">backend/</span><span class="items"><span>python</span><span>flask</span><span>node</span><span>indexeddb</span><span>llm-apis</span><span>oauth</span></span></div>
       <div class="row"><span class="dir">shipping/</span><span class="items"><span>github-actions</span><span>pyinstaller</span><span>inno-setup</span><span>git</span></span></div>
+    </div>
+
+    <div class="gh rv">
+      <p><span class="a">~ $</span> gh pr list --author Ennyw --state all</p>
+      <a class="r" href="https://github.com/midnightntwrk/setup-compact-action/pull/30" target="_blank" rel="noopener"><span class="num">#30</span><span><b>cache the Compact compiler, not just the launcher</b><span class="repo">midnightntwrk/setup-compact-action</span></span><span class="s open">open</span></a>
+      <a class="r" href="https://github.com/aiken-lang/aiken/pull/1488" target="_blank" rel="noopener"><span class="num">#1488</span><span><b>fmt: keep braces around fail/todo/trace</b><span class="repo">aiken-lang/aiken</span></span><span class="s open">open</span></a>
+      <a class="r" href="https://github.com/aiken-lang/awesome-aiken/pull/25" target="_blank" rel="noopener"><span class="num">#25</span><span><b>add aiken-budget-diff to the Aiken resources list</b><span class="repo">aiken-lang/awesome-aiken</span></span><span class="s open">open</span></a>
+      <a class="r" href="https://github.com/Ryun1/improve.blue/pulls?q=is%3Apr+author%3AEnnyw" target="_blank" rel="noopener"><span class="num">#83-90</span><span><b>mldsa44-verify: 4 speed records, 1.50x to 2.275x</b><span class="repo">Ryun1/improve.blue</span></span><span class="s ok">merged</span></a>
+      <a class="r" href="https://github.com/marketplace/actions/aiken-budget-diff" target="_blank" rel="noopener"><span class="num">v0.2.0</span><span><b>aiken-budget-diff: test cost changes on every PR</b><span class="repo">Ennyw/aiken-budget-diff</span></span><span class="s ok">live</span></a>
     </div>
   </section>
 
@@ -1147,6 +1165,21 @@ var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(funct
 function start(){themeChanged();layout(true);onScrollFx();bootDone.then(typeIntro);requestAnimationFrame(loop);if(!reduce)requestAnimationFrame(fxLoop)}
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
 addEventListener('load',function(){[].forEach.call(document.querySelectorAll('.box'),frameBox)});
+})();
+</script>
+<script>
+/* contributions: kept current by .github/workflows/update-contributions.yml; the HTML above is the fallback */
+(function(){
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var box=document.querySelector('.gh');if(!box||!window.fetch)return;
+var cls={open:'open',closed:'open',merged:'ok',live:'ok'};
+fetch('data/contributions.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d||!d.items||!d.items.length)return;
+  [].forEach.call(box.querySelectorAll('.r'),function(n){n.remove()});
+  box.insertAdjacentHTML('beforeend',d.items.map(function(i){
+    var num=i.pr?'#'+i.pr.split('#')[1]:i.version||(i.group?'#'+i.ref.replace(/[^0-9,]/g,'').split(',')[0]+'+':'');
+    return '<a class="r" href="'+e(i.url)+'" target="_blank" rel="noopener"><span class="num">'+e(num)+'</span><span><b>'+e(i.short||i.title)+'</b><span class="repo">'+e(i.repo)+'</span></span><span class="s '+(cls[i.status]||'open')+'">'+e(i.status)+'</span></a>'}).join(''));
+}).catch(function(){});
 })();
 </script>
 </body>

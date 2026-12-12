@@ -350,6 +350,27 @@ h2.split.in .w{opacity:1;transform:none}
 .coupon .btn{justify-content:center}
 @media(max-width:900px){.xfig h4,.xfig .how,.xfig .body,.coupon fieldset,.coupon .lines{grid-column:1/-1}.chain{grid-template-columns:repeat(4,minmax(0,1fr))}.chain button+button::before{display:none}}
 @media(prefers-reduced-motion:reduce){.letter svg.ring path,.note{transition:none}}
+
+/* ---------- results: open source ---------- */
+.results{margin-top:clamp(64px,8vw,112px)}
+.results h3{font:600 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--red);padding-bottom:12px;border-bottom:3px double var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.results h3 span{color:var(--mute);font-weight:400;letter-spacing:.06em}
+.res{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,2fr);column-gap:24px;padding:18px 0;border-bottom:1px solid var(--hair);align-items:baseline;text-decoration:none;color:inherit;transition:background .25s}
+.res:hover{background:var(--paper2)}
+.res h4{font:italic 400 clamp(21px,1.9vw,26px)/1.15 var(--serif)}
+.res h4 small{display:block;font:12px/1.4 var(--mono);font-style:normal;color:var(--mute);margin-top:4px}
+.res p{font-size:15px;color:var(--ink2);margin:0}
+.res .st{font:600 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:right}
+.res .st.live{color:var(--red)}
+.res .st.open{color:var(--ink2)}
+.res .st.closed{color:var(--mute)}
+.res .st.merged{color:var(--red)}
+.res .st.merged::before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px;vertical-align:1px}
+.res .st.open::before{content:"";display:inline-block;width:7px;height:7px;border:1.5px solid currentColor;border-radius:50%;margin-right:7px;vertical-align:1px}
+.res .st.live::before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:7px;vertical-align:1px}
+.res .st small{display:block;font-weight:400;color:var(--mute);letter-spacing:.04em;text-transform:none;margin-top:3px}
+.results .note{font:12px/1.5 var(--mono);color:var(--mute);margin-top:12px}
+@media (max-width:760px){.res{grid-template-columns:minmax(0,1fr);row-gap:8px}.res .st{text-align:left}}
 </style>
 </head>
 <body>
@@ -535,6 +556,15 @@ h2.split.in .w{opacity:1;transform:none}
       <div class="row rv"><h4>Front end</h4><ul><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Vite</li><li>Tailwind</li><li>HTML &amp; CSS</li></ul><p>Responsive, accessible interfaces with light and dark themes. PWAs that work offline.</p></div>
       <div class="row rv"><h4>Back end &amp; desktop</h4><ul><li>Python</li><li>Flask</li><li>Node.js</li><li>IndexedDB</li><li>LLM APIs</li></ul><p>Local web servers wrapped as desktop apps, OAuth, background jobs and alerts.</p></div>
       <div class="row rv"><h4>Shipping</h4><ul><li>GitHub Actions</li><li>PyInstaller</li><li>Inno Setup</li><li>Git</li></ul><p>CI that tests every push and builds installers from a tag, with checksummed releases.</p></div>
+    </div>
+
+    <div class="results">
+      <h3 class="rv">Results · Open source <span>Latest first</span></h3>
+      <a class="res rv" href="https://github.com/midnightntwrk/setup-compact-action/pull/30" target="_blank" rel="noopener"><h4>Midnight setup-compact Action<small>midnightntwrk/setup-compact-action · PR 30</small></h4><p>The cache only kept the launcher, so CI downloaded the Compact compiler again on every run. The fix caches the compiler itself.</p><span class="st open">Open<small>awaiting review</small></span></a>
+      <a class="res rv" href="https://github.com/aiken-lang/aiken/pull/1488" target="_blank" rel="noopener"><h4>Aiken compiler formatter<small>aiken-lang/aiken · PR 1488</small></h4><p>The formatter dropped the braces around fail, todo and trace inside binary expressions, which changed what the code meant. The fix keeps them.</p><span class="st open">Open<small>awaiting review</small></span></a>
+      <a class="res rv" href="https://github.com/aiken-lang/awesome-aiken/pull/25" target="_blank" rel="noopener"><h4>awesome-aiken list<small>aiken-lang/awesome-aiken · PR 25</small></h4><p>Adds the budget-diff Action to the community list of Aiken tools, so other Aiken developers can find it.</p><span class="st open">Open<small>awaiting review</small></span></a>
+      <a class="res rv" href="https://github.com/Ryun1/improve.blue/pulls?q=is%3Apr+author%3AEnnyw" target="_blank" rel="noopener"><h4>improve.blue: ML-DSA-44 verify<small>Ryun1/improve.blue · PRs 83, 84, 87, 90</small></h4><p>An open speed challenge for post-quantum signature checks. Four entries in C, each the record when it landed: 1.50x, 1.93x, 2.19x, then 2.275x. Others have since built on them.</p><span class="st merged">Merged<small>4 records set</small></span></a>
+      <a class="res rv" href="https://github.com/marketplace/actions/aiken-budget-diff" target="_blank" rel="noopener"><h4>Aiken budget-diff<small>Ennyw/aiken-budget-diff · my own tool</small></h4><p>A GitHub Action that comments on every pull request with how each Aiken test's memory and CPU cost changed, so a costly change can't sneak in.</p><span class="st live">Live<small>v0.2.0 on the Marketplace</small></span></a>
     </div>
   </section>
 
@@ -787,6 +817,21 @@ function upd(){
 }
 cp.addEventListener('input',upd);cp.addEventListener('change',upd);cp.addEventListener('submit',function(e){e.preventDefault()});upd();
 }
+})();
+</script>
+<script>
+/* contributions: kept current by .github/workflows/update-contributions.yml; the HTML above is the fallback */
+(function(){
+function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var box=document.querySelector('.results');if(!box||!window.fetch)return;
+var L={open:'Open',merged:'Merged',closed:'Closed',live:'Live'};
+fetch('data/contributions.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(!d||!d.items||!d.items.length)return;
+  [].forEach.call(box.querySelectorAll('.res'),function(n){n.remove()});
+  box.insertAdjacentHTML('beforeend',d.items.map(function(i){
+    var det=i.status==='live'&&i.version?e(i.version)+' '+e(i.detail):e(i.detail);
+    return '<a class="res rv in" href="'+e(i.url)+'" target="_blank" rel="noopener"><h4>'+e(i.title)+'<small>'+e(i.repo)+' · '+e(i.ref)+'</small></h4><p>'+e(i.desc)+'</p><span class="st '+e(i.status)+'">'+e(L[i.status]||i.status)+'<small>'+det+'</small></span></a>'}).join(''));
+}).catch(function(){});
 })();
 </script>
 </body>
