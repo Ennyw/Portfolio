@@ -1,6 +1,19 @@
 {
-  "updated": "2026-12-12T01:40:00Z",
+  "updated": "2026-12-18T12:38:22.232Z",
   "items": [
+    {
+      "title": "midnight-awesome-dapps",
+      "short": "Add Compact Lab MCP to Developer Tools",
+      "repo": "midnightntwrk/midnight-awesome-dapps",
+      "ref": "PR 211",
+      "pr": "midnightntwrk/midnight-awesome-dapps#211",
+      "url": "https://github.com/midnightntwrk/midnight-awesome-dapps/pull/211",
+      "desc": "Add Compact Lab MCP to Developer Tools",
+      "status": "open",
+      "detail": "awaiting review",
+      "auto": true,
+      "hidden": true
+    },
     {
       "title": "Midnight setup-compact Action",
       "short": "cache the Compact compiler, not just the launcher",
