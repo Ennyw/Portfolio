@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>elliot :: software developer</title>
-<meta name="description" content="Elliot, a self-taught software developer who builds complete products: offline-first web apps, desktop apps that update themselves, and AI tools that know when to ask a person.">
+<meta name="description" content="Elliot, a self-taught software developer who likes seeing ideas all the way through: offline-first web apps, desktop apps that update themselves, and AI tools that know when to ask a person.">
 <meta name="theme-color" content="#f6f5f1">
 <meta property="og:title" content="elliot :: software developer">
-<meta property="og:description" content="I build complete software, from the first sketch to the release.">
+<meta property="og:description" content="Self-taught software developer. I like seeing ideas all the way through — from the first sketch to something people can use.">
 <meta property="og:image" content="img/kc-today.png">
 <link rel="icon" href="img/me.png">
 <script>
@@ -157,6 +157,26 @@ section{padding-top:calc(var(--lh)*5)}
 .contact .say{color:var(--ink2);max-width:66ch;margin-bottom:var(--lh)}
 .contact .btns{margin-top:var(--lh)}
 .contact small{display:block;color:var(--muted);margin-top:var(--lh);font-size:12px}
+.contact .form{margin-top:var(--lh);display:grid;gap:var(--lh);max-width:72ch}
+.cf-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--cw)*2)}
+.cf-field{display:grid;gap:calc(var(--lh)*.25);min-width:0}
+.cf-field label{color:var(--accent);font-size:12px;line-height:var(--lh)}
+.cf-field label::before{content:"> "}
+.cf-field input,.cf-field select,.cf-field textarea{width:100%;font:inherit;line-height:var(--lh);color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:0;padding:calc(var(--lh)*.4) 1ch;min-height:44px;transition:border-color .15s,background .15s}
+.cf-field textarea{min-height:calc(var(--lh)*5);resize:vertical;display:block}
+.cf-field select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 10px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:4ch;cursor:pointer}
+.cf-field input:focus,.cf-field select:focus,.cf-field textarea:focus{outline:0;border-color:var(--accent);background:var(--bg)}
+.cf-field input:focus-visible,.cf-field select:focus-visible,.cf-field textarea:focus-visible{outline:1px dashed var(--accent);outline-offset:2px}
+.cf-field input::placeholder,.cf-field textarea::placeholder{color:var(--muted);opacity:1}
+.cf-hp{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0;pointer-events:none}
+.cf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--lh)*.5) calc(var(--cw)*2)}
+.cf-actions .k{padding:calc(var(--lh)*.5) 1.5ch;min-height:44px;display:inline-flex;align-items:center;font:inherit;cursor:pointer}
+.cf-actions .k:disabled{opacity:.55;cursor:wait}
+.cf-actions .k.go:disabled:hover{background:var(--accent);color:var(--on-accent)}
+.cf-status{flex:1 1 100%;min-height:var(--lh);margin:0;color:var(--muted);font-size:13px;line-height:var(--lh)}
+.cf-status.ok{color:var(--ok)}
+.cf-status.err{color:var(--accent)}
+@media (max-width:640px){.cf-row{grid-template-columns:1fr}.cf-actions .k{width:100%;justify-content:center;gap:.75ch}}
 
 footer{padding:calc(var(--lh)*4) 0 calc(var(--lh)*2);color:var(--muted);font-size:12px;position:relative}
 #fire{display:block;width:100%;height:clamp(110px,16vw,190px);margin-bottom:var(--lh)}
@@ -365,7 +385,7 @@ footer .wrap{align-items:flex-end}
 
     <div class="term" id="term">
       <p><span class="p">~ $</span> whoami</p>
-      <p class="out big">Elliot. I build complete software, from the first sketch to the release.</p>
+      <p class="out big">Elliot. I like seeing ideas all the way through — from the first sketch to something people can use.</p>
       <p><span class="p">~ $</span> cat about.txt</p>
       <p class="out">Self-taught developer, mostly TypeScript, React and Python. I ship the whole thing: the product, the installer that updates itself, the tests that run on every push, and a demo anyone can open.</p>
       <p><span class="p">~ $</span> status</p>
@@ -501,6 +521,9 @@ footer .wrap{align-items:flex-end}
       <p><span class="a">~ $</span> gh pr list --author Ennyw --state all</p>
       <canvas class="scene coins" data-scene="coins" aria-hidden="true"></canvas>
       <div class="art-cap"><span>ada.obj</span><span>red ones = merged or live</span></div>
+      <a class="r" href="https://github.com/midnightntwrk/midnight-expert/issues/320" target="_blank" rel="noopener"><span class="g"><em>├o</em></span><span class="num">#320</span><span><b>propose a Compact Lab plugin for Midnight Expert</b><span class="repo">midnightntwrk/midnight-expert</span></span><span class="s open">open</span></a>
+      <a class="r" href="https://github.com/midnightntwrk/midnight-awesome-dapps/pull/211" target="_blank" rel="noopener"><span class="g"><em>├o</em></span><span class="num">#211</span><span><b>add Compact Lab MCP to Developer Tools</b><span class="repo">midnightntwrk/midnight-awesome-dapps</span></span><span class="s open">open</span></a>
+      <a class="r" href="https://www.npmjs.com/package/compact-lab-mcp" target="_blank" rel="noopener"><span class="g"><b>●</b></span><span class="num">v1.0.0</span><span><b>compact-lab-mcp: tools for the Compact dev loop</b><span class="repo">Ennyw/compact-lab-mcp</span></span><span class="s ok">live</span></a>
       <a class="r" href="https://github.com/midnightntwrk/setup-compact-action/pull/30" target="_blank" rel="noopener"><span class="g"><em>├o</em></span><span class="num">#30</span><span><b>cache the Compact compiler, not just the launcher</b><span class="repo">midnightntwrk/setup-compact-action</span></span><span class="s open">open</span></a>
       <a class="r" href="https://github.com/aiken-lang/aiken/pull/1488" target="_blank" rel="noopener"><span class="g"><em>├o</em></span><span class="num">#1488</span><span><b>fmt: keep braces around fail/todo/trace</b><span class="repo">aiken-lang/aiken</span></span><span class="s open">open</span></a>
       <a class="r" href="https://github.com/aiken-lang/awesome-aiken/pull/25" target="_blank" rel="noopener"><span class="g"><em>├o</em></span><span class="num">#25</span><span><b>add aiken-budget-diff to the Aiken resources list</b><span class="repo">aiken-lang/awesome-aiken</span></span><span class="s open">open</span></a>
@@ -514,13 +537,46 @@ footer .wrap{align-items:flex-end}
     <p class="label rv"><span class="a">03</span> // contact</p>
     <h2 class="sr">Contact</h2>
     <pre class="blk rv" data-blk="SAY HI" aria-hidden="true"></pre>
-    <div class="box rv" data-title="./get-in-touch --via github">
-      <p class="say">I'm open to software roles, freelance work and collaborations, and happy to build in whatever stack the job needs. Start a conversation on GitHub and I'll reply there.</p>
+    <div class="box rv" data-title="./send-message --private">
+      <p class="say">Have something in mind? Send a message straight to my inbox — no email address to copy and no GitHub account needed. I'm open to software roles, freelance work and collaborations, and happy to build in whatever stack the job needs.</p>
+      <form class="form" id="contact-form" action="/api/contact" method="post" novalidate>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="cf-name">Your name</label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required>
+          </div>
+          <div class="cf-field">
+            <label for="cf-email">Your email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
+          </div>
+        </div>
+        <div class="cf-field">
+          <label for="cf-topic">What's it about?</label>
+          <select id="cf-topic" name="topic">
+            <option>A role on my team</option>
+            <option>A freelance project</option>
+            <option>Building something together</option>
+            <option>Just saying hello</option>
+          </select>
+        </div>
+        <div class="cf-field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" maxlength="5000" required placeholder="A sentence or two is plenty."></textarea>
+        </div>
+        <div class="cf-field cf-hp" aria-hidden="true">
+          <label for="cf-website">Leave this empty</label>
+          <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="cf-actions">
+          <button class="k go" id="cf-send" type="submit">send message &rarr;</button>
+          <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
       <div class="btns">
-        <a class="k go" href="https://github.com/Ennyw/Ennyw/discussions/new?category=general" target="_blank" rel="noopener">start a conversation &rarr;</a>
+        <a class="k" href="https://github.com/Ennyw/Ennyw/discussions/new?category=general" target="_blank" rel="noopener">start a GitHub discussion &rarr;</a>
         <a class="k" href="https://github.com/Ennyw" target="_blank" rel="noopener">github.com/Ennyw</a>
       </div>
-      <small>messages are posted on GitHub with your GitHub account.</small>
+      <small>Your email is only used to reply to you. Nothing is posted publicly. I'll reply by email; discussions get a reply on GitHub.</small>
     </div>
   </section>
 
@@ -1218,7 +1274,7 @@ fetch('data/contributions.json',{cache:'no-cache'}).then(function(r){return r.ok
   if(!d||!d.items)return;d.items=d.items.filter(function(i){return !i.hidden});if(!d.items.length)return;
   [].forEach.call(box.querySelectorAll('.r'),function(n){n.remove()});
   box.insertAdjacentHTML('beforeend',d.items.map(function(i){
-    var num=i.pr?'#'+i.pr.split('#')[1]:i.version||(i.group?'#'+i.ref.replace(/[^0-9,]/g,'').split(',')[0]+'+':'');
+    var num=i.num||(i.pr?'#'+i.pr.split('#')[1]:i.version||(i.group?'#'+i.ref.replace(/[^0-9,]/g,'').split(',')[0]+'+':''));
     var gl=(i.status==='merged'||i.status==='live')?'<b>●</b>':'<em>├o</em>';
     return '<a class="r" href="'+e(i.url)+'" target="_blank" rel="noopener"><span class="g">'+gl+'</span><span class="num">'+e(num)+'</span><span><b>'+e(i.short||i.title)+'</b><span class="repo">'+e(i.repo)+'</span></span><span class="s '+(cls[i.status]||'open')+'">'+e(i.status)+'</span></a>'}).join(''));
 }).catch(function(){});
@@ -1424,6 +1480,37 @@ function loop(now){scenes.forEach(function(s){if(s.on&&now-s.prev>=50){s.prev=no
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){scenes.forEach(function(s){s.size();s.draw(performance.now())})},150)});
 new MutationObserver(function(){scenes.forEach(function(s){s.draw(performance.now())})}).observe(root,{attributes:true,attributeFilter:['data-theme']});
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){scenes.forEach(function(s){s.size();s.draw(performance.now()+1)});if(!reduce)requestAnimationFrame(loop)});
+})();
+</script>
+<script>
+/* contact form: posts to /api/contact, which emails my inbox without exposing the address */
+(function(){
+  var form=document.getElementById('contact-form');
+  if(!form||!window.fetch)return;
+  var status=document.getElementById('cf-status'),btn=document.getElementById('cf-send'),btnText=btn.innerHTML;
+  var name=document.getElementById('cf-name'),email=document.getElementById('cf-email'),topic=document.getElementById('cf-topic'),message=document.getElementById('cf-message'),website=document.getElementById('cf-website');
+  function say(msg,kind){status.textContent=msg||'';status.className='cf-status'+(kind?' '+kind:'');}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=name.value.trim(),em=email.value.trim(),m=message.value.trim();
+    if(!n){say('Add your name so I know who I\'m replying to.','err');name.focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say('That email address doesn\'t look right.','err');email.focus();return;}
+    if(!m){say('Write a short message so I know what it\'s about.','err');message.focus();return;}
+    btn.disabled=true;btn.textContent='sending...';say('Sending...','');
+    fetch('/api/contact',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:n,email:em,topic:topic.value,message:m,website:website.value})
+    }).then(function(r){
+      return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok&&d.ok,error:d.error};});
+    }).then(function(d){
+      if(d.ok){form.reset();say('Message sent — thank you! I\'ll reply by email.','ok');}
+      else{say(d.error||'Couldn\'t send that just now. Please try again, or use the GitHub discussion link below.','err');}
+    }).catch(function(){
+      say('Couldn\'t send that just now. Check your connection, or use the GitHub discussion link below.','err');
+    }).then(function(){btn.disabled=false;btn.innerHTML=btnText;});
+  });
+  form.addEventListener('input',function(){if(status.classList.contains('err'))say('');});
 })();
 </script>
 

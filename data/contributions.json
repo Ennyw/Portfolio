@@ -1,18 +1,40 @@
 {
-  "updated": "2026-12-18T12:38:22.232Z",
+  "updated": "2026-12-18T12:40:00Z",
   "items": [
     {
-      "title": "midnight-awesome-dapps",
-      "short": "Add Compact Lab MCP to Developer Tools",
+      "title": "Midnight Expert plugin",
+      "short": "propose a Compact Lab plugin for Midnight Expert",
+      "repo": "midnightntwrk/midnight-expert",
+      "ref": "Issue 320",
+      "num": "#320",
+      "url": "https://github.com/midnightntwrk/midnight-expert/issues/320",
+      "desc": "Proposes a Compact Lab plugin (.mcp.json plus workflow skills) so Midnight Expert can drive the Compact compile, artifact, cost and devnet tools. An open feature request, not merged or shipped by Midnight.",
+      "status": "open",
+      "detail": "feature request"
+    },
+    {
+      "title": "Awesome Midnight list",
+      "short": "add Compact Lab MCP to Developer Tools",
       "repo": "midnightntwrk/midnight-awesome-dapps",
       "ref": "PR 211",
       "pr": "midnightntwrk/midnight-awesome-dapps#211",
+      "group": "midnightntwrk/midnight-awesome-dapps",
       "url": "https://github.com/midnightntwrk/midnight-awesome-dapps/pull/211",
-      "desc": "Add Compact Lab MCP to Developer Tools",
+      "desc": "Adds Compact Lab MCP to the Awesome Midnight developer tools list so Midnight builders can find it. Open for review.",
       "status": "open",
-      "detail": "awaiting review",
-      "auto": true,
-      "hidden": true
+      "detail": "awaiting review"
+    },
+    {
+      "title": "Compact Lab MCP",
+      "short": "compact-lab-mcp: tools for the Compact dev loop",
+      "repo": "Ennyw/compact-lab-mcp",
+      "ref": "my own tool",
+      "release": "Ennyw/compact-lab-mcp",
+      "url": "https://www.npmjs.com/package/compact-lab-mcp",
+      "desc": "An MCP server and CLI that gives coding agents real Compact compiler diagnostics, circuit cost numbers, artifact checks, cost gates and devnet readiness checks. Live on npm and in the official MCP Registry as io.github.Ennyw/compact-lab-mcp.",
+      "status": "live",
+      "detail": "npm + MCP Registry",
+      "version": "v1.0.0"
     },
     {
       "title": "Midnight setup-compact Action",

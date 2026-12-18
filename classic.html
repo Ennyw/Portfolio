@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Elliot · Software developer</title>
-<meta name="description" content="Elliot, a self-taught software developer who builds complete products: offline-first web apps, desktop apps that update themselves, and AI tools that know when to ask a person.">
+<meta name="description" content="Elliot, a self-taught software developer who likes seeing ideas all the way through: offline-first web apps, desktop apps that update themselves, and AI tools that know when to ask a person.">
 <meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Elliot · Software developer">
-<meta property="og:description" content="I build complete software, from the first sketch to the signed release.">
+<meta property="og:description" content="Self-taught software developer. I like seeing ideas all the way through — from the first sketch to something people can use.">
 <meta property="og:image" content="img/kc-today.png">
 <link rel="icon" href="img/me.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,12 +202,16 @@ section{padding-top:clamp(72px,11vw,140px)}
 .contact h2{grid-column:1/-1;font:300 clamp(52px,8.2vw,150px)/.9 var(--serif);letter-spacing:-.045em;text-wrap:balance;margin:18px 0 0}
 .contact h2 em{font-style:italic;color:var(--red)}
 .contact p{grid-column:1/7;margin-top:clamp(24px,3vw,40px);font-size:17px;color:color-mix(in srgb,var(--paper) 78%,var(--ink))}
+.contact p a{color:var(--paper);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.contact p a:hover{color:var(--red)}
 .contact .acts{grid-column:8/13;margin-top:clamp(24px,3vw,40px);align-self:end;flex-direction:column;align-items:stretch;gap:10px}
 .contact .btn{background:var(--red);border-color:var(--red);color:var(--red-ink);justify-content:space-between}
 .contact .btn:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .contact .btn.line{background:transparent;color:var(--paper);border-color:color-mix(in srgb,var(--paper) 35%,transparent)}
 .contact .btn.line:hover{border-color:var(--paper);background:var(--paper);color:var(--ink)}
 .contact small{grid-column:1/-1;margin-top:28px;font:12px/1.4 var(--mono);color:color-mix(in srgb,var(--paper) 55%,var(--ink))}
+.contact>small a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.contact>small a:hover{color:var(--red)}
 
 footer{padding:28px 0 44px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;font:12px/1.5 var(--mono);color:var(--mute);border-top:1px solid var(--rule);padding-top:16px}
@@ -333,7 +337,8 @@ h2.split.in .w{opacity:1;transform:none}
 .note.reply{border-left:2px solid var(--ink);padding-left:14px;margin-top:10px;font:15px/1.5 var(--sans);color:var(--ink)}
 .note.reply i{display:block;font:11px/1.4 var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
 /* coupon */
-.coupon{grid-column:1/-1;margin-top:clamp(36px,4vw,56px);background:var(--paper);color:var(--ink);padding:clamp(20px,3vw,34px);outline:2px dashed color-mix(in srgb,var(--paper) 70%,transparent);outline-offset:10px;position:relative;transform:rotate(-.6deg);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:14px}
+.coupon{grid-column:1/-1;margin-top:clamp(36px,4vw,56px);background:var(--paper);color:var(--ink);padding:clamp(20px,3vw,34px);outline:2px dashed color-mix(in srgb,var(--paper) 70%,transparent);outline-offset:10px;position:relative;transform:rotate(-.6deg);transition:transform .35s;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:20px;row-gap:14px}
+.coupon:focus-within{transform:rotate(0)}
 .coupon .cut{position:absolute;top:-24px;left:30px;width:26px;height:26px;color:var(--paper);background:var(--ink);padding:3px}
 .coupon h3{grid-column:1/-1;font:italic 600 clamp(26px,3vw,38px)/1 var(--serif);letter-spacing:-.02em;border-bottom:3px double var(--rule);padding-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
 .coupon h3 small{font:600 11px/1 var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:0}
@@ -343,18 +348,24 @@ h2.split.in .w{opacity:1;transform:none}
 .coupon .ticks input{appearance:none;width:22px;height:22px;border:1.5px solid var(--ink);margin:0;flex:none;display:grid;place-items:center;cursor:pointer}
 .coupon .ticks input:checked{background:linear-gradient(45deg,transparent 45%,var(--red) 45%,var(--red) 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,var(--red) 45%,var(--red) 55%,transparent 55%)}
 .coupon .lines{grid-column:6/13;display:grid;gap:14px}
-.coupon input[type=text],.coupon textarea{width:100%;font:400 19px/1.6 var(--serif);color:var(--ink);background:repeating-linear-gradient(transparent 0 calc(1.6em - 1px),var(--hair) calc(1.6em - 1px) 1.6em);border:0;border-bottom:1px solid var(--ink);padding:0;resize:none;outline-offset:4px}
+.coupon input[type=text],.coupon input[type=email],.coupon textarea{width:100%;font:400 19px/1.6 var(--serif);color:var(--ink);background:repeating-linear-gradient(transparent 0 calc(1.6em - 1px),var(--hair) calc(1.6em - 1px) 1.6em);border:0;border-bottom:1px solid var(--ink);padding:0;resize:none;outline-offset:4px}
 .coupon textarea{height:4.8em}
-.coupon .send{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:14px}
+.coupon .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0;pointer-events:none}
+.coupon .send{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px 14px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:14px}
 .coupon .send small{margin:0;grid-column:auto;color:var(--mute)}
+.coupon .send .cstat{flex:1 1 100%;order:3;min-height:1.4em;margin:0;color:var(--mute)}
+.coupon .send .cstat.ok{color:#2c7a4b}
+.coupon .send .cstat.err{color:var(--red)}
+:root[data-theme=dark] .coupon .send .cstat.ok{color:#75c692}
 .coupon .btn{justify-content:center}
+.coupon .btn:disabled{opacity:.55;cursor:wait}
 @media(max-width:900px){.xfig h4,.xfig .how,.xfig .body,.coupon fieldset,.coupon .lines{grid-column:1/-1}.chain{grid-template-columns:repeat(4,minmax(0,1fr))}.chain button+button::before{display:none}}
-@media(prefers-reduced-motion:reduce){.letter svg.ring path,.note{transition:none}}
+@media(prefers-reduced-motion:reduce){.letter svg.ring path,.note{transition:none}.coupon{transition:none}}
 
 /* ---------- review fixes: contrast in inverted blocks, touch targets ---------- */
 .contact .kicker{color:#f0503f}
 :root[data-theme=dark] .contact .kicker,:root[data-theme=dark] .contact h2 em,:root[data-theme=dark] .pull b{color:#b3241a}
-@media (pointer:coarse){.mast nav a{min-width:44px;justify-content:center}.mast nav a,.title{min-height:44px;display:inline-flex;align-items:center}.ibtn{width:44px;height:44px}.lnk{min-height:44px}.xbtn{min-height:44px}.coupon input[type=text]{min-height:44px}footer a{display:inline-block;padding:12px 0}}
+@media (pointer:coarse){.mast nav a{min-width:44px;justify-content:center}.mast nav a,.title{min-height:44px;display:inline-flex;align-items:center}.ibtn{width:44px;height:44px}.lnk{min-height:44px}.xbtn{min-height:44px}.coupon input[type=text],.coupon input[type=email],.coupon textarea{min-height:44px}.coupon .btn{min-height:44px}footer a{display:inline-block;padding:12px 0}}
 .log .axis{font-size:12px}
 /* ---------- results: open source ---------- */
 .results{margin-top:clamp(64px,8vw,112px)}
@@ -565,6 +576,9 @@ h2.split.in .w{opacity:1;transform:none}
 
     <div class="results">
       <h3 class="rv">Results · Open source <span>Latest first</span></h3>
+      <a class="res rv" href="https://github.com/midnightntwrk/midnight-expert/issues/320" target="_blank" rel="noopener"><h4>Midnight Expert plugin<small>midnightntwrk/midnight-expert · Issue 320</small></h4><p>Proposes a Compact Lab plugin (.mcp.json plus workflow skills) so Midnight Expert can drive the Compact compile, artifact, cost and devnet tools. An open feature request, not merged or shipped by Midnight.</p><span class="st open">Open<small>feature request</small></span></a>
+      <a class="res rv" href="https://github.com/midnightntwrk/midnight-awesome-dapps/pull/211" target="_blank" rel="noopener"><h4>Awesome Midnight list<small>midnightntwrk/midnight-awesome-dapps · PR 211</small></h4><p>Adds Compact Lab MCP to the Awesome Midnight developer tools list so Midnight builders can find it. Open for review.</p><span class="st open">Open<small>awaiting review</small></span></a>
+      <a class="res rv" href="https://www.npmjs.com/package/compact-lab-mcp" target="_blank" rel="noopener"><h4>Compact Lab MCP<small>Ennyw/compact-lab-mcp · my own tool</small></h4><p>An MCP server and CLI that gives coding agents real Compact compiler diagnostics, circuit cost numbers, artifact checks, cost gates and devnet readiness checks. Live on npm and in the official MCP Registry as io.github.Ennyw/compact-lab-mcp.</p><span class="st live">Live<small>v1.0.0 npm + MCP Registry</small></span></a>
       <a class="res rv" href="https://github.com/midnightntwrk/setup-compact-action/pull/30" target="_blank" rel="noopener"><h4>Midnight setup-compact Action<small>midnightntwrk/setup-compact-action · PR 30</small></h4><p>The cache only kept the launcher, so CI downloaded the Compact compiler again on every run. The fix caches the compiler itself.</p><span class="st open">Open<small>awaiting review</small></span></a>
       <a class="res rv" href="https://github.com/aiken-lang/aiken/pull/1488" target="_blank" rel="noopener"><h4>Aiken compiler formatter<small>aiken-lang/aiken · PR 1488</small></h4><p>The formatter dropped the braces around fail, todo and trace inside binary expressions, which changed what the code meant. The fix keeps them.</p><span class="st open">Open<small>awaiting review</small></span></a>
       <a class="res rv" href="https://github.com/aiken-lang/awesome-aiken/pull/25" target="_blank" rel="noopener"><h4>awesome-aiken list<small>aiken-lang/awesome-aiken · PR 25</small></h4><p>Adds the budget-diff Action to the community list of Aiken tools, so other Aiken developers can find it.</p><span class="st open">Open<small>awaiting review</small></span></a>
@@ -577,15 +591,15 @@ h2.split.in .w{opacity:1;transform:none}
   <div class="contact rv" id="contact">
     <div class="kicker">Letters to the editor · Get in touch</div>
     <h2>Have something <em>in mind?</em></h2>
-    <p>I'm open to software roles, freelance work and collaborations, and happy to build in whatever stack the job needs. Start a conversation on GitHub and I'll reply there.</p>
+    <p>I'm open to software roles, freelance work and collaborations, and happy to build in whatever stack the job needs. Fill in the reply coupon below and it lands straight in my inbox — or <a href="https://github.com/Ennyw/Ennyw/discussions/new?category=general" target="_blank" rel="noopener">start a GitHub discussion</a> if you'd rather keep it public.</p>
     <div class="acts">
-      <a class="btn" href="https://github.com/Ennyw/Ennyw/discussions/new?category=general" target="_blank" rel="noopener">Start a conversation
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="#coupon" id="cstart">Write a note
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn line" href="https://github.com/Ennyw" target="_blank" rel="noopener">See my GitHub
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
 
-    <form class="coupon" id="coupon">
+    <form class="coupon" id="coupon" novalidate>
       <svg class="cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 7.9 20 18M8.1 16.1 20 6"/></svg>
       <h3>Cut out and send <small>Reply coupon · No stamp needed</small></h3>
       <fieldset class="ticks">
@@ -596,15 +610,19 @@ h2.split.in .w{opacity:1;transform:none}
         <label><input type="radio" name="kind" value="Just saying hello"> Just saying hello</label>
       </fieldset>
       <div class="lines">
-        <label><span>Your name</span><input type="text" id="cname" autocomplete="name" maxlength="80"></label>
-        <label><span>In a sentence or two</span><textarea id="cmsg" maxlength="600"></textarea></label>
+        <label><span>Your name</span><input type="text" id="cname" name="name" autocomplete="name" maxlength="80" required></label>
+        <label><span>Your email</span><input type="email" id="cemail" name="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+        <label><span>In a sentence or two</span><textarea id="cmsg" name="message" maxlength="5000" required></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input type="text" id="cwebsite" name="website" tabindex="-1" autocomplete="off"></label>
       </div>
       <div class="send">
-        <small>Opens a new GitHub discussion with this filled in. You check it and post it.</small>
-        <a class="btn" id="csend" target="_blank" rel="noopener" href="https://github.com/Ennyw/Ennyw/discussions/new?category=general">Post it on GitHub</a>
+        <small>Seals itself and goes straight to my inbox. I'll reply by email; nothing is posted.</small>
+        <small class="cstat" id="cstatus" role="status" aria-live="polite"></small>
+        <button class="btn" id="csend" type="submit">Send it
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </form>
-    <small>Messages are posted on GitHub with your GitHub account.</small>
+    <small>Your email is only used to reply to you. Prefer it public? <a href="https://github.com/Ennyw/Ennyw/discussions/new?category=general" target="_blank" rel="noopener">Start a GitHub discussion</a> instead.</small>
   </div>
 
 </div>
@@ -810,17 +828,41 @@ run.addEventListener('click',function(){
 });
 }
 
-/* ---- reply coupon ---- */
+/* ---- reply coupon: posts to /api/contact, which emails my inbox privately ---- */
 var cp=document.getElementById('coupon');
 if(cp){
-var a=document.getElementById('csend');
-function upd(){
-  var k=(cp.querySelector('input[name=kind]:checked')||{}).value||'Hello',n=document.getElementById('cname').value.trim(),m=document.getElementById('cmsg').value.trim();
-  var title=k+(n?', from '+n:'');
-  var body=(m||'(Write a line or two here.)')+'\n\n'+(n||'')+'\n\nSent from the reply coupon on your portfolio.';
-  a.href='https://github.com/Ennyw/Ennyw/discussions/new?category=general&title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
-}
-cp.addEventListener('input',upd);cp.addEventListener('change',upd);cp.addEventListener('submit',function(e){e.preventDefault()});upd();
+  var sendBtn=document.getElementById('csend'),cstat=document.getElementById('cstatus');
+  function say(msg,kind){cstat.textContent=msg||'';cstat.className='cstat'+(kind?' '+kind:'');}
+  function val(id){var el=document.getElementById(id);return el?el.value.trim():'';}
+  var sendHtml=sendBtn.innerHTML;
+  var start=document.getElementById('cstart');
+  if(start)start.addEventListener('click',function(e){
+    e.preventDefault();
+    cp.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+    var first=document.getElementById('cname');if(first)setTimeout(function(){first.focus({preventScroll:true})},80);
+  });
+  cp.addEventListener('submit',function(e){
+    e.preventDefault();
+    var kind=(cp.querySelector('input[name=kind]:checked')||{}).value||'Hello';
+    var n=val('cname'),em=val('cemail'),m=val('cmsg');
+    if(!n){say('Add your name so I know who I\'m replying to.','err');document.getElementById('cname').focus();return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say('That email address doesn\'t look right.','err');document.getElementById('cemail').focus();return;}
+    if(!m){say('Write a line or two so I know what it\'s about.','err');document.getElementById('cmsg').focus();return;}
+    sendBtn.disabled=true;sendBtn.textContent='Sealing it...';say('Sending...','');
+    fetch('/api/contact',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:n,email:em,topic:kind,message:m,website:val('cwebsite')})
+    }).then(function(r){
+      return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok&&d.ok,error:d.error};});
+    }).then(function(d){
+      if(d.ok){cp.reset();say('Sent — thank you. I\'ll reply by email.','ok');}
+      else{say(d.error||'Couldn\'t send that just now. Please try again, or use the GitHub discussion link below.','err');}
+    }).catch(function(){
+      say('Couldn\'t send that just now. Check your connection, or use the GitHub discussion link below.','err');
+    }).then(function(){sendBtn.disabled=false;sendBtn.innerHTML=sendHtml;});
+  });
+  cp.addEventListener('input',function(){if(cstat.classList.contains('err'))say('');});
 }
 })();
 </script>
