@@ -411,6 +411,33 @@ h2.split.in .w{opacity:1;transform:none}
 .res .st small{display:block;font-weight:400;color:var(--mute);letter-spacing:.04em;text-transform:none;margin-top:3px}
 .results .note{font:12px/1.5 var(--mono);color:var(--mute);margin-top:12px}
 @media (max-width:760px){.res{grid-template-columns:minmax(0,1fr);row-gap:8px}.res .st{text-align:left}}
+
+/* ===== softer: no rules, no boxes. Media floats with rounded corners; spacing does the separating ===== */
+.mast .wrap,.issue,.ticker,.ticker div,.marquee,.shead,.shead p,.feature,.feature .side,.point,.pr,.story,.index h3,.row,.results h3,.res,
+.gallery-head,.xfig,.letters .lh,.letter,.coupon h3,.coupon .send,footer .wrap,.more,.step{border:0!important}
+.feature .side,.shead p{padding-left:0}
+.ticker{gap:24px;padding:clamp(20px,3vw,36px) 0}.ticker div{padding:0!important}
+.plate .frame,.story-frame,.gallery figure .frame,.brief .frame,.log,.letters,.step .simg{border:0!important;border-radius:clamp(14px,1.6vw,22px);overflow:hidden;box-shadow:0 30px 70px -34px rgba(30,20,10,.45)}
+:root[data-theme=dark] :is(.plate .frame,.story-frame,.gallery figure .frame,.brief .frame,.log,.letters,.step .simg){box-shadow:0 30px 70px -30px rgba(0,0,0,.8)}
+.btn{border-radius:999px}.ibtn{border-color:transparent}
+.title .e{border-radius:7px}
+.pull{border-radius:20px}
+.contact{border-radius:clamp(22px,3vw,40px)}
+.stamp{border-radius:999px;box-shadow:none;border-width:1.5px}
+.row,.res{border-radius:16px;padding-inline:16px;margin-inline:-16px}
+.chain button{border-radius:10px}
+dialog .vbox{border:0;border-radius:18px;overflow:hidden}
+/* the cover film: edge to edge, fading into the page */
+.cover{width:100%;margin:clamp(8px,2vw,24px) 0 clamp(48px,7vw,96px);position:relative}
+.cframe{border:0;border-radius:0;background:#06070a;aspect-ratio:16/9;max-height:94svh;overflow:hidden;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}
+.cframe video{width:100%;height:100%;object-fit:cover}
+.sound{position:absolute;left:clamp(16px,3vw,48px);bottom:clamp(36px,9%,90px);display:inline-flex;align-items:center;gap:10px;padding:11px 18px 11px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.2);background:rgba(10,14,22,.5);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font:600 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .15s}
+.sound:hover{background:rgba(143,208,255,.25)}.sound:active{transform:scale(.96)}
+.sound svg{width:18px;height:18px}.sound .w{display:none}.sound[aria-pressed=true] .w{display:inline}.sound[aria-pressed=true] .x{display:none}
+.cover figcaption{padding-top:12px}
+@media (max-width:620px){.sound{padding:9px;bottom:18%;left:12px}.sound span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.sound svg{width:16px;height:16px}}
 </style>
 </head>
 <body>
@@ -450,15 +477,17 @@ h2.split.in .w{opacity:1;transform:none}
     </div>
   </div>
 
-  <figure class="cover rv" id="film">
+  </div>
+  <figure class="cover" id="film">
     <div class="cframe">
-      <video class="loop" muted loop playsinline preload="none" poster="media/film-loop-poster.jpg" aria-label="A silent preview of the film: a to-do list of boring jobs, the first one handed to KC">
-        <source src="media/film-loop.mp4" type="video/mp4">
+      <video class="loop" id="cover" muted loop playsinline preload="auto" poster="media/film-cover.jpg" aria-label="The cover film: a to-do list of boring jobs, each one ticked off by a project">
+        <source src="media/film.mp4" type="video/mp4">
       </video>
-      <button class="btn watch" type="button" data-video="media/film.mp4" data-label="The cover film"><span class="pi"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg></span>Watch the film<small>43 s, with sound</small></button>
+      <button class="sound" id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 5 6m0-6-5 6"/></svg><span>Sound on</span></button>
     </div>
-    <figcaption><span><b>The cover film.</b> Five boring jobs, five projects that do them. Real app recordings with made-up data.</span><span class="hide-sm">Rendered in code, score included</span></figcaption>
+    <figcaption class="wrap"><span><b>The cover film.</b> Five boring jobs, five projects that do them. Real app recordings with made-up data.</span><span class="hide-sm">43 seconds, rendered in code</span></figcaption>
   </figure>
+  <div class="wrap">
 
   <div class="ticker rv">
     <div><b>2</b><span>Windows apps shipped that install without admin rights and update themselves</span></div>
@@ -817,6 +846,12 @@ h2.split.in .w{opacity:1;transform:none}
       if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load()}v.play().catch(function(){})}else{v.pause()}})},{threshold:.25});
     loops.forEach(function(v){lo.observe(v)});
   }
+  var cv=document.getElementById('cover'),sb=document.getElementById('sound'),heard=false;
+  if(cv&&sb){sb.addEventListener('click',function(){
+    var on=cv.muted||cv.paused;
+    if(on){if(!heard){cv.currentTime=0;heard=true}cv.muted=false;cv.play().catch(function(){})}else{cv.muted=true}
+    sb.setAttribute('aria-pressed',on?'true':'false');sb.querySelector('span').textContent=on?'Sound off':'Sound on';
+  })}
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('[data-close]'))closeV()});
   dlg.addEventListener('close',function(){vid.pause()});
 })();
