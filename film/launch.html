@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Elliot: the boring list</title>
+<!--
+  The cover film: "Things nobody wants to do". A to-do list of boring jobs; for each one the camera dives in, a
+  highlighter swipes across it, and the real app (a screen recording with made-up data) does the job. Every element
+  is a canvas on a plane in a Three.js scene, so it can tilt in perspective; each frame is rendered six times across
+  the shutter for motion blur. The score is synthesised with Web Audio. render.py renders it: ?render, ?still=1,2,3,
+  ?t=12 to see one moment in a browser.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@500;700&display=block" rel="stylesheet">
+<style>html, body { margin: 0; background: #000; overflow: hidden; } #out { display: block; width: 100vw; height: 56.25vw; max-height: 100vh; max-width: 177.78vh; margin: auto; } video { display: none; }</style>
+<script type="importmap">{ "imports": { "three": "./vendor/build/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="out" width="1920" height="1080"></canvas>
+<script type="module">
+import * as THREE from "three";
+import { EffectComposer } from "./vendor/examples/jsm/postprocessing/EffectComposer.js";
+import { RenderPass } from "./vendor/examples/jsm/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "./vendor/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "./vendor/examples/jsm/postprocessing/OutputPass.js";
+
+const q = new URLSearchParams(location.search);
+const W = 1920, H = 1080, END = 43.4, FPS = +(q.get("fps") || 30), SUB = +(q.get("sub") || 6);
+const out = document.getElementById("out"), og = out.getContext("2d");
+
+// ================================================================ maths
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const E = {
+  outExpo: (k) => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * k)), inExpo: (k) => (k <= 0 ? 0 : Math.pow(2, 10 * k - 10)),
+  out3: (k) => 1 - Math.pow(1 - k, 3), io: (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2),
+  outBack: (k) => { const c = 1.6; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); },
+};
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ================================================================ the look: a to-do list on cobalt, ticked off with a highlighter
+const C = { cobalt: "#06070a", panel: "#0b0f17", white: "#ffffff", ink: "#04101c", hi: "#8fd0ff", soft: "rgba(255,255,255,.55)" };
+const F = (s, w = 700) => `${w} ${s}px "Bricolage Grotesque", "Segoe UI", sans-serif`;
+const MONO = (s, w = 500) => `${w} ${s}px "JetBrains Mono", Consolas, monospace`;
+const bgAt = () => C.cobalt;
+
+// ================================================================ renderer
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.toneMapping = THREE.NoToneMapping; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const FOV = 35, DIST = (H / 2) / Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+const camera = new THREE.PerspectiveCamera(FOV, W / H, 10, 20000); camera.position.set(0, 0, DIST);
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 }));
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), .55, .4, 1.0); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+// ================================================================ layers: a canvas on a plane
+const layers = [];
+function layer(w, h, draw, o = {}) {
+  const res = o.res ?? 1, c = document.createElement("canvas"); c.width = Math.ceil(w * res); c.height = Math.ceil(h * res);
+  const x = c.getContext("2d"), t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const m = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
+  m.color.setScalar(o.glow ?? 1);
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); mesh.renderOrder = o.z ?? layers.length; mesh.visible = false; scene.add(mesh);
+  const L = { c, x, t, m, mesh, w, h, res, anim: null, glow: o.glow ?? 1,
+    redraw(f) { x.setTransform(res, 0, 0, res, 0, 0); x.clearRect(0, 0, w, h); f(x, w, h); t.needsUpdate = true; } };
+  if (draw) L.redraw(draw);
+  layers.push(L); return L;
+}
+// a line of words, some in colour: spans = [["Grow your ", white], ["business", red]]
+function measure(spans, size, weight) {
+  const m = document.createElement("canvas").getContext("2d"); m.font = F(size, weight); m.letterSpacing = `${-.022 * size}px`;
+  let w = 0; for (const [s] of spans) w += m.measureText(s).width; return w;
+}
+function words(spans, size, o = {}) {
+  if (typeof spans === "string") spans = [[spans, o.color ?? C.white]];
+  const weight = o.weight ?? 800, pad = size * .4, w = Math.ceil(measure(spans, size, weight) + pad * 2), h = Math.ceil(size * 1.45);
+  return layer(w, h, (x) => { x.font = F(size, weight); x.letterSpacing = `${-.022 * size}px`; x.textBaseline = "alphabetic"; let px = pad;
+    for (const [s, col] of spans) { x.fillStyle = col; x.fillText(s, px, size * 1.08); px += x.measureText(s).width; } }, { res: o.res ?? 1.25, glow: o.glow, z: o.z });
+}
+// show a layer from t0 to t1, with an entrance and an exit
+const IN = {
+  pop: (p) => ({ s: lerp(1.35, 1, p), o: p }), up: (p) => ({ y: lerp(-110, 0, p), o: p }), down: (p) => ({ y: lerp(110, 0, p), o: p }),
+  right: (p) => ({ x: lerp(260, 0, p), o: p }), left: (p) => ({ x: lerp(-260, 0, p), o: p }), swing: (p) => ({ ry: lerp(-1.2, 0, p), x: lerp(-320, 0, p), o: p }),
+  zoom: (p) => ({ s: lerp(.55, 1, p), o: p }), back: (p) => ({ z: lerp(-1400, 0, p), o: p }), cut: () => ({}), fade: (p) => ({ o: p }),
+  tilt: (p) => ({ rx: lerp(.9, 0, p), y: lerp(-200, 0, p), o: p }),
+};
+const OUT = {
+  pop: (q) => ({ s: lerp(1, .82, q), o: 1 - q }), up: (q) => ({ y: lerp(0, 160, q), o: 1 - q }), left: (q) => ({ x: lerp(0, -700, q), ry: lerp(0, .5, q), o: 1 - q }),
+  zoom: (q) => ({ s: lerp(1, 1.6, q), o: 1 - q }), cut: () => ({}), fade: (q) => ({ o: 1 - q }), down: (q) => ({ y: lerp(0, -160, q), o: 1 - q }),
+  swing: (q) => ({ ry: lerp(0, 1.1, q), x: lerp(0, 500, q), o: 1 - q }),
+};
+function show(L, t0, t1, base = {}, inFx = "pop", outFx = "cut", din = .32, dout = .16) {
+  L.anim = (t) => {
+    if (t < t0 || t >= t1) return null;
+    const b = typeof base === "function" ? base(t) : base, e = IN[inFx](E.outExpo(seg(t, t0, t0 + din))), x = OUT[outFx](E.inExpo(seg(t, t1 - dout, t1)));
+    const st = { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1, sx: 1, sy: 1, o: 1 };
+    for (const d of [b, e, x]) for (const k in d) { if (k === "s" || k === "o" || k === "sx" || k === "sy") st[k] *= d[k]; else st[k] += d[k]; }
+    return st;
+  };
+  return L;
+}
+function apply(t) {
+  for (const L of layers) {
+    const s = L.anim ? L.anim(t) : null; L.mesh.visible = !!s && s.o > .002; if (!L.mesh.visible) continue;
+    L.mesh.position.set(s.x, s.y, s.z); L.mesh.rotation.set(s.rx, s.ry, s.rz); L.mesh.scale.set(s.s * s.sx, s.s * s.sy, 1); L.m.opacity = s.o;
+    if (L.tick) L.tick(t);
+  }
+}
+
+// ================================================================ pieces
+function rr(x, X, Y, w, h, r) { x.beginPath(); x.roundRect(X, Y, w, h, r); }
+function tick(x, cx, cy, s, col) { x.strokeStyle = col; x.lineWidth = s * .17; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(cx - s * .32, cy); x.lineTo(cx - s * .08, cy + s * .24); x.lineTo(cx + s * .34, cy - s * .28); x.stroke(); }
+// a sticky label: white paper, soft shadow, a coloured mark on the left
+function chip(title, sub, o = {}) {
+  const pad = 30, w = (o.w ?? 760) + pad * 2, h = 132 + pad * 2;
+  return layer(w, h, (x) => {
+    x.save(); x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 34; x.shadowOffsetY = 14; rr(x, pad, pad, w - pad * 2, h - pad * 2, 22); x.fillStyle = "rgba(16,20,30,.92)"; x.fill(); x.restore();
+    rr(x, pad + 1, pad + 1, w - pad * 2 - 2, h - pad * 2 - 2, 21); x.strokeStyle = "rgba(160,210,255,.22)"; x.lineWidth = 2; x.stroke();
+    rr(x, pad + 24, pad + 26, 80, 80, 20); x.fillStyle = "rgba(143,208,255,.14)"; x.fill();
+    if (o.glyph === "tick") tick(x, pad + 64, pad + 66, 40, C.hi);
+    else { x.fillStyle = C.hi; x.font = o.glyphFont ?? F(40, 800); x.textAlign = "center"; x.fillText(o.glyph ?? "", pad + 64, pad + 80); x.textAlign = "left"; }
+    x.font = o.titleFont ?? F(38, 700); x.fillStyle = "#f2f5fa"; x.fillText(title, pad + 128, pad + 64);
+    x.font = F(28, 500); x.fillStyle = "#8a93a6"; x.fillText(sub, pad + 128, pad + 104);
+  }, { res: 1.25 });
+}
+function pill(text, o = {}) {
+  const size = o.size ?? 34, m = document.createElement("canvas").getContext("2d"); m.font = F(size, 600); const w = Math.ceil(m.measureText(text).width + size * 1.4), h = Math.ceil(size * 1.9);
+  return layer(w, h, (x) => { rr(x, 1, 1, w - 2, h - 2, h / 2); x.fillStyle = o.bg ?? "rgba(255,255,255,.16)"; x.fill();
+    x.font = F(size, 600); x.fillStyle = o.color ?? "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(text, w / 2, h / 2 + 1); }, { res: 1.25 });
+}
+
+// ================================================================ footage: the real apps
+const VID = {};
+function loadVideo(src) { return new Promise((done) => { const v = document.createElement("video"); v.muted = true; v.preload = "auto"; v.src = src; v.onloadeddata = () => done(v); v.onerror = () => done(null); document.body.append(v); }); }
+const TAKE = {};
+async function loadTake(k) { TAKE[k] = { frames: (await (await fetch(`footage/${k}/index.json`)).json()).frames, cache: new Map() }; }
+async function takeAt(k, tt) {
+  const T = TAKE[k], fr = T.frames; let lo = 0; for (let i = 0; i < fr.length; i++) if (fr[i][0] <= tt) lo = i;
+  if (!T.cache.has(lo)) { const b = await (await fetch(`footage/${k}/${fr[lo][1]}`)).blob(); T.cache.set(lo, await createImageBitmap(b));
+    if (T.cache.size > 24) { const first = T.cache.keys().next().value; T.cache.get(first).close?.(); T.cache.delete(first); } }
+  return T.cache.get(lo);
+}
+const GR = (() => { const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d"), d = x.createImageData(512, 512), r = rng(3);
+  for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (r() - .5) * 110; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } x.putImageData(d, 0, 0); return c; })();
+const ASYNC = [];
+// a real app lifting up off the desk
+function screen(key, from, speed, t0, t1) {
+  const w = 1440, h = 900, pad = 40, L = layer(w + pad * 2, h + pad * 2, null, { res: .9 });
+  show(L, t0, t1, (t) => { const k = seg(t, t0, t1); return { rx: .06, ry: lerp(-.1, .08, E.io(k)), rz: lerp(.015, -.01, k), z: lerp(0, 90, k), y: -10, s: .95 }; }, "tilt", "drop", .55, .3);
+  ASYNC.push(async (t) => { if (t < t0 || t >= t1) return; const im = await takeAt(key, from + (t - t0) * speed);
+    L.redraw((x) => { x.save(); x.shadowColor = "rgba(0,0,30,.45)"; x.shadowBlur = 40; x.shadowOffsetY = 18; rr(x, pad, pad, w, h, 26); x.fillStyle = "#fff"; x.fill(); x.restore();
+      rr(x, pad, pad, w, h, 26); x.save(); x.clip(); x.drawImage(im, pad, pad, w, h); x.restore(); }); });
+  return L;
+}
+
+// ================================================================ flares
+const FLARES = [];
+function flare(size = 1, o = {}) {
+  const w = 2400 * size, h = 700 * size, L = layer(w, h, (x) => {
+    const cx = w / 2, cy = h / 2;
+    let g = x.createRadialGradient(cx, cy, 0, cx, cy, h * .5); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.025, "rgba(200,232,255,.8)"); g.addColorStop(.2, "rgba(90,160,255,.13)"); g.addColorStop(1, "rgba(40,90,255,0)");
+    x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.save(); x.translate(cx, cy); x.scale(1, .012); g = x.createRadialGradient(0, 0, 0, 0, 0, w * .5); g.addColorStop(0, "rgba(220,240,255,1)"); g.addColorStop(.3, "rgba(110,180,255,.55)"); g.addColorStop(1, "rgba(60,120,255,0)");
+    x.fillStyle = g; x.beginPath(); x.arc(0, 0, w * .5, 0, 7); x.fill(); x.restore();
+    x.save(); x.translate(cx, cy); x.scale(1, .05); g = x.createRadialGradient(0, 0, 0, 0, 0, w * .3); g.addColorStop(0, "rgba(120,190,255,.35)"); g.addColorStop(1, "rgba(60,120,255,0)");
+    x.fillStyle = g; x.beginPath(); x.arc(0, 0, w * .3, 0, 7); x.fill(); x.restore();
+  }, { res: .5, glow: o.glow ?? 1.2, z: o.z ?? 900 });
+  L.m.blending = THREE.AdditiveBlending; return L;
+}
+// ghosts: soft rings strung along the line through the centre, opposite the light
+function ghosts(L, t0, t1, posFn, amt = 1) {
+  const rings = [[-.5, 90, .35], [-.9, 160, .18], [.35, 60, .3], [-1.4, 240, .1]].map(([k, r, a]) => {
+    const G = layer(r * 2, r * 2, (x, w) => { const g = x.createRadialGradient(w / 2, w / 2, w * .3, w / 2, w / 2, w / 2); g.addColorStop(0, "rgba(120,180,255,0)"); g.addColorStop(.8, `rgba(140,200,255,${a})`); g.addColorStop(1, "rgba(140,200,255,0)"); x.fillStyle = g; x.fillRect(0, 0, w, w); }, { res: .5, z: 899 });
+    G.m.blending = THREE.AdditiveBlending; G.anim = (t) => { if (t < t0 || t >= t1) return null; const p = posFn(t); return { x: p.x * k, y: p.y * k, z: 0, rx: 0, ry: 0, rz: 0, s: 1, sx: 1, sy: 1, o: (p.o ?? 1) * amt }; }; return G; });
+  return rings;
+}
+function flareAt() { return null; }
+function flareAtOld(t0, t1, posFn, size = 1, amt = 1) {
+  const L = flare(size); L.anim = (t) => { if (t < t0 || t >= t1) return null; const p = posFn(t), fl = 1 + Math.sin(t * 37) * .04 + Math.sin(t * 11.3) * .05;
+    return { x: p.x, y: p.y, z: 0, rx: 0, ry: 0, rz: p.rz ?? 0, s: (p.s ?? 1) * fl, sx: 1, sy: 1, o: clamp(p.o ?? 1) * amt }; };
+  ghosts(L, t0, t1, posFn, amt * .4); return L;
+}
+
+// ================================================================ flair: letters that flip up one by one, a line that draws under them, a slow light behind
+function letters(text, size, t0, t1, o = {}) {
+  const weight = o.weight ?? 800, color = o.color ?? "#fff", m = document.createElement("canvas").getContext("2d"); m.font = F(size, weight); m.letterSpacing = `${-.022 * size}px`;
+  const total = m.measureText(text).width, pad = size * .35, st = o.stagger ?? .03, out = [];
+  for (let i = 0; i < text.length; i++) { const ch = text[i]; if (ch === " ") continue;
+    const left = m.measureText(text.slice(0, i)).width, cw = m.measureText(text.slice(0, i + 1)).width - left;
+    const L = layer(Math.ceil(cw + pad * 2), Math.ceil(size * 1.45), (x) => { x.font = F(size, weight); x.letterSpacing = `${-.022 * size}px`; x.fillStyle = color; x.fillText(ch, pad, size * 1.08); }, { res: 1.25, z: o.z });
+    const bx = (o.x ?? 0) + left + cw / 2 - total / 2, by = o.y ?? 0;
+    show(L, t0 + i * st, t1 + i * .012, (t) => ({ x: bx, y: by, s: 1 + (o.grow ?? 0) * (t - t0) }), "flip3", o.out ?? "up", .5, .16); out.push(L); }
+  return total;
+}
+function underline(w, t0, t1, o = {}) {
+  const L = layer(w, 10, (x) => { rr(x, 0, 0, w, 10, 5); x.fillStyle = C.hi; x.fill(); }, { res: 1, glow: 1.15 });
+  L.anim = (t) => { if (t < t0 || t >= t1) return null; const k = E.outExpo(seg(t, t0, t0 + .5)), q = E.inExpo(seg(t, t1 - .2, t1));
+    return { x: (o.x ?? 0) - w / 2 * (1 - k) + w / 2 * q, y: o.y ?? 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1, sx: Math.max(.001, k - q), sy: 1, o: 1 }; };
+  return L;
+}
+
+// ================================================================ the list
+const ROWS = [
+  { text: "Log every fridge temperature", key: "kc", name: "KC", what: "Kitchen checks, done by voice", col: C.hi, dark: true, from: 7.0, speed: 2.4,
+    chips: [["“Walk-in chiller 3°, dessert fridge 4.5”", "Said out loud, written down by KC", "“", "#ff5b37"], ["Walk-in chiller · 3.0°C", "Signed by Sam · sealed", "tick", "#1f9d55"]] },
+  { text: "Reply to 212 reviews", key: "maitre", name: "Maitre", what: "Review replies that sound like you", col: C.hi, dark: true, from: 2.5, speed: 2.0,
+    chips: [["Hannah P.  ★★★★★", "Reply written in your voice · sent", "tick", "#1f9d55"], ["Anonymous  ★", "Held back for you to answer", "!", "#e0452b"]] },
+  { text: "Find that train ticket PDF", key: "diskmind", name: "DiskMind", what: "Find any file by describing it", col: C.hi, dark: true, from: 8.0, speed: 2.4,
+    chips: [["“train ticket to Manchester”", "Described, not searched for", "?", "#5b3df5"], ["document (3).pdf → Train ticket", "Found in Downloads · renamed", "tick", "#1f9d55"]] },
+  { text: "Pay freelancers fairly", key: "gigsy", name: "Gigsy", what: "Bounties with on-chain escrow", col: C.hi, dark: true, from: 5.0, speed: 2.0,
+    chips: [["₳ 350 locked in escrow", "Before the work even starts", "₳", "#14245e"], ["Work approved", "Paid out on Cardano", "tick", "#1f9d55"]] },
+  { text: "Check the contract compiles", key: null, name: "Compact Lab", what: "Testing tools for AI coding agents", col: C.hi, dark: true,
+    chips: [["4 circuits compiled", "Artifacts verified", "tick", "#1f9d55"], ["Cost gate passed", "Ready to deploy on Midnight", "tick", "#1f9d55"]] },
+];
+const LW = 1500, LH = 1000, ROW0 = 300, RSTEP = 140, TX = 170;
+const rowY = (i) => ROW0 + i * RSTEP;
+const T0 = 4.4, STEP = 5.8, Tp = (i) => T0 + i * STEP;           // when each job's turn starts
+const OVER = { s: 1.14, cx: 640, cy: 470, rx: -.26, rz: -.025, o: 1 };
+const textW = (() => { const m = document.createElement("canvas").getContext("2d"); return (s) => { m.font = F(66, 600); return m.measureText(s).width; }; })();
+function zoomOn(i) { const tw = textW(ROWS[i].text), s = Math.min(2.0, 1760 / (tw + TX + 40)); return { s, cx: (80 + TX + tw) / 2, cy: rowY(i), rx: 0, rz: 0, o: 1 }; }
+const KEYS = [];
+function poseAt(t) {
+  let a = KEYS[0], b = KEYS[0]; for (let i = 0; i < KEYS.length; i++) { if (KEYS[i][0] <= t) { a = KEYS[i]; b = KEYS[i + 1] ?? KEYS[i]; } }
+  const k = b === a ? 0 : E.io(seg(t, a[0], b[0])), p = {}; for (const n in a[1]) p[n] = lerp(a[1][n], b[1][n], k); return p;
+}
+function drawList(x, t) {
+  x.font = F(40, 600); x.fillStyle = C.hi; x.fillText("To do", 80, 120);
+  x.font = F(96, 800); x.letterSpacing = "-2px"; x.fillStyle = "#fff"; x.fillText("Things nobody wants to do", 76, 210 + (1 - E.outExpo(seg(t, .1, .6))) * 30); x.letterSpacing = "0px";
+  x.fillStyle = "rgba(143,208,255,.45)"; x.fillRect(80, 240, LW - 160, 3);
+  ROWS.forEach((r, i) => {
+    const y = rowY(i), a = seg(t, .55 + i * .32, .85 + i * .32); if (a <= 0) return;
+    const n = Math.ceil(r.text.length * a), txt = r.text.slice(0, n), tw = textW(r.text);
+    const hp = E.out3(seg(t, Tp(i) + .6, Tp(i) + 1.05)), done = t >= Tp(i) + 5.0;
+    // checkbox
+    rr(x, 80, y - 32, 60, 60, 16); if (done) { x.fillStyle = C.hi; x.fill(); tick(x, 110, y - 2, 34, C.ink); } else { x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 4; x.stroke(); }
+    x.font = F(66, 600); x.letterSpacing = "-1px";
+    if (done) { x.fillStyle = "rgba(255,255,255,.5)"; x.fillText(txt, TX, y + 22); x.fillStyle = "rgba(255,255,255,.7)"; x.fillRect(TX - 6, y + 2, tw + 12, 5);
+      x.font = F(34, 700); const nw = x.measureText(r.name).width + 40; rr(x, TX + tw + 34, y - 26, nw, 54, 27); x.fillStyle = r.col; x.fill(); x.fillStyle = r.dark ? C.ink : "#fff"; x.fillText(r.name, TX + tw + 54, y + 12); }
+    else {
+      x.fillStyle = "#fff"; x.fillText(txt, TX, y + 22);
+      if (hp > 0) { // the highlighter: a slightly wonky stroke, and the words under it turn ink
+        const hw = (tw + 40) * hp; x.save(); x.beginPath(); x.moveTo(TX - 20, y - 44); x.lineTo(TX - 20 + hw, y - 50); x.lineTo(TX - 14 + hw, y + 42); x.lineTo(TX - 16, y + 46); x.closePath(); x.fillStyle = C.hi; x.fill(); x.clip();
+        x.fillStyle = C.ink; x.fillText(txt, TX, y + 22); x.restore(); }
+    }
+    x.letterSpacing = "0px";
+  });
+}
+
+// ================================================================ the film
+const SFX = []; const sfx = (t, type, a) => SFX.push([t, type, a]);
+function build() {
+  IN.flip3 = (p) => ({ rx: lerp(-1.5, 0, p), y: lerp(-60, 0, p), o: clamp(p * 1.6) });
+  IN.flip = (p) => ({ ry: lerp(1.1, 0, p), x: lerp(120, 0, p), o: clamp(p * 1.5) });
+  const aura = layer(W, H, null, { res: .25, z: -10 });
+  aura.anim = () => ({ x: 0, y: 0, z: -600, rx: 0, ry: 0, rz: 0, s: 1.6, sx: 1, sy: 1, o: 1 });
+  aura.tick = (t) => { const key = Math.round(t * 15); if (aura.k === key) return; aura.k = key;
+    aura.redraw((x, w, h) => { x.fillStyle = "#06070a"; x.fillRect(0, 0, w, h);
+      for (const [px, py, r, c] of [[.3 + .12 * Math.sin(t * .23), .35 + .1 * Math.cos(t * .17), .55, "rgba(40,80,190,.30)"], [.75 + .1 * Math.cos(t * .19), .7 + .08 * Math.sin(t * .21), .5, "rgba(70,50,170,.22)"]]) {
+        const g = x.createRadialGradient(px * w, py * h, 0, px * w, py * h, r * w); g.addColorStop(0, c); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, w, h); } }); };
+  IN.tilt = (p) => ({ rx: lerp(1.1, 0, p), y: lerp(-260, 0, p), o: p });
+  OUT.drop = (q) => ({ rx: lerp(0, -.9, q), y: lerp(0, -300, q), o: 1 - q });
+  // the list, as a sheet on the desk; the camera moves by moving the sheet
+  KEYS.push([0, { ...OVER, s: .98, cy: 520 }], [3.0, { ...OVER, s: 1.12 }], [3.3, { ...OVER, s: 1.14, o: .08 }], [T0 - .3, { ...OVER, o: .08 }], [T0, { ...OVER }]);
+  ROWS.forEach((r, i) => { const T = Tp(i), Z = zoomOn(i); KEYS.push([T + .05, { ...OVER }], [T + .6, Z], [T + 4.75, Z], [T + 5.35, { ...OVER }]); });
+  const TE = Tp(ROWS.length);                          // 33.4: everything is done
+  KEYS.push([TE + .2, { ...OVER }], [TE + .8, { ...OVER, s: .92, o: .2 }], [TE + 3.4, { ...OVER, s: .9, o: .2 }], [TE + 3.6, { ...OVER, s: .9, o: 0 }]);
+  const list = layer(LW, LH, null, { res: 1.25 });
+  list.anim = (t) => { if (t > TE + 3.6) return null; const p = poseAt(t); return { x: -(p.cx - LW / 2) * p.s, y: (p.cy - LH / 2) * p.s, z: 0, rx: p.rx, ry: 0, rz: p.rz, s: p.s, sx: 1, sy: 1, o: p.o }; };
+  list.tick = (t) => { const key = Math.round(t * 60); if (list.k === key) return; list.k = key; list.redraw((x) => drawList(x, t)); };
+  for (let i = 0; i < ROWS.length; i++) for (let c = 0; c < 10; c++) sfx(.55 + i * .32 + c * .03, "tick");
+  sfx(.15, "paper");
+  flareAt(0, T0 + .2, (t) => ({ x: lerp(-800, 700, t / T0), y: lerp(500, 470, t / T0), s: .8, o: E.out3(seg(t, .2, 1.2)) * (1 - seg(t, T0 - .2, T0 + .2)) * .8 }), 1, 1);
+  // the promise
+  show(words("So I built things", 150), 3.25, T0 - .1, { y: 70 }, "up", "up", .35, .2); sfx(3.25, "whoosh");
+  letters("that do them.", 150, 3.5, T0 - .1, { y: -90, color: C.hi, stagger: .03 }); sfx(3.5, "whoosh");
+
+  ROWS.forEach((r, i) => {
+    const T = Tp(i), fg = "#fff";
+    sfx(T + .05, "whoosh"); sfx(T + .6, "marker");
+    // the highlight floods out into the project's colour
+    const flood = layer(W, H, (x, w, h) => { const g = x.createRadialGradient(w / 2, h * .55, 50, w / 2, h / 2, w * .62); g.addColorStop(0, "#132238"); g.addColorStop(.55, "#0a1120"); g.addColorStop(1, "#05070b"); x.fillStyle = g; x.fillRect(0, 0, w, h);
+      for (const yy of [0, h - 4]) { const e = x.createLinearGradient(0, 0, w, 0); e.addColorStop(0, "rgba(143,208,255,0)"); e.addColorStop(.5, "rgba(200,235,255,.95)"); e.addColorStop(1, "rgba(143,208,255,0)"); x.fillStyle = e; x.fillRect(0, yy, w, 4); } }, { res: .5 });
+    flood.anim = (t) => { if (t < T + 1.1 || t >= T + 4.95) return null; const k = E.outExpo(seg(t, T + 1.1, T + 1.5)), back = E.inExpo(seg(t, T + 4.55, T + 4.95));
+      return { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1, sx: 1, sy: lerp(.22, 1, k) * (1 - back) + .001, o: 1 }; };
+    sfx(T + 1.1, "flood");
+    { const Z = zoomOn(i), tw = textW(r.text);
+      flareAt(T + .58, T + 1.2, (t) => { const hp = E.out3(seg(t, T + .6, T + 1.05)); return { x: (TX - 20 + (tw + 40) * hp - Z.cx) * Z.s, y: 0, s: .4, o: .8 * seg(t, T + .58, T + .68) * (1 - seg(t, T + 1.05, T + 1.2) * .7) }; }, 1, 1);
+      flareAt(T + 1.05, T + 1.75, (t) => { const k = E.io(seg(t, T + 1.05, T + 1.75)); return { x: lerp(-1100, 1100, k), y: lerp(40, -20, k), s: 1.1, o: Math.sin(Math.PI * seg(t, T + 1.05, T + 1.75)) }; }, 1, 1);
+      flareAt(T + 2.2, T + 4.6, (t) => { const k = seg(t, T + 2.2, T + 4.6); return { x: lerp(700, 820, k), y: lerp(500, 470, k), s: .7, o: E.out3(seg(t, T + 2.4, T + 2.9)) * (1 - seg(t, T + 4.3, T + 4.6)) * .6 }; }, 1, 1); }
+    // its name, then the real thing doing the job
+    { const nw = letters(r.name, 220, T + 1.3, T + 2.3, { y: 60, stagger: .045 }); underline(nw, T + 1.6, T + 2.35, { y: -62 }); }
+    show(pill(r.what, { size: 38, bg: "rgba(143,208,255,.12)", color: C.hi }), T + 1.45, T + 2.35, { y: -150 }, "up", "up", .35, .18);
+    if (r.key) screen(r.key, r.from, r.speed, T + 2.25, T + 4.6);
+    else { // Compact Lab has no screen to record: a terminal running its check
+      const term = layer(1300, 640, null, { res: 1.1 }); const cmd = "$ npx compact-lab-mcp check hello.compact";
+      show(term, T + 2.25, T + 4.6, (t) => ({ rx: .05, ry: lerp(-.08, .08, E.io(seg(t, T + 2.25, T + 4.6))), z: lerp(0, 90, seg(t, T + 2.25, T + 4.6)), s: .95 }), "tilt", "drop", .55, .3);
+      term.tick = (t) => { const n = Math.floor(clamp((t - T - 2.5) / .6) * cmd.length), st = [.0, .2, .4, .6].filter((d) => t >= T + 3.2 + d).length, key = n * 10 + st; if (term.k === key) return; term.k = key;
+        term.redraw((x, w, h) => { x.save(); x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 40; x.shadowOffsetY = 16; rr(x, 30, 30, w - 60, h - 60, 26); x.fillStyle = "#0b1119"; x.fill(); x.restore(); rr(x, 31, 31, w - 62, h - 62, 25); x.strokeStyle = "rgba(160,210,255,.2)"; x.lineWidth = 2; x.stroke();
+          ["#3a4250", "#3a4250", "#3a4250"].forEach((c, k) => { x.fillStyle = c; x.beginPath(); x.arc(76 + k * 32, 74, 10, 0, 7); x.fill(); });
+          x.font = MONO(34, 700); x.fillStyle = C.hi; x.fillText(cmd.slice(0, n), 76, 160);
+          [["Compiling hello.compact", "ok"], ["Artifacts verified", "4 circuits"], ["Cost gate", "passed"]].forEach(([a, b], k) => { if (st > k) { x.font = MONO(32, 500); x.fillStyle = "#7d889c"; x.fillText(a, 76, 250 + k * 64); x.fillStyle = "#e8f5ec"; x.textAlign = "right"; x.fillText(b, w - 76, 250 + k * 64); x.textAlign = "left"; } });
+          if (st > 3) { rr(x, 76, 460, 270, 96, 18); x.fillStyle = C.hi; x.fill(); x.font = MONO(54, 700); x.fillStyle = C.ink; x.fillText("ready", 112, 525); } }); };
+      for (let c = 0; c < 20; c++) sfx(T + 2.5 + c * .03, "tick"); [0, .2, .4, .6].forEach((d) => sfx(T + 3.2 + d, "pluck", d));
+    }
+    if (r.key) sfx(T + 2.25, "paper");
+    r.chips.forEach(([a, b, g, mk], k) => { const big = g === "tick" ? "tick" : g;
+      show(chip(a, b, { glyph: big, mark: mk, glyphFont: F(g === "“" ? 72 : 44, 800) }), T + 2.75 + k * .45, T + 4.55, (t) => ({ x: k ? 450 : -450, y: k ? -330 : 335, rz: k ? .025 : -.03, z: 110, s: .92 + (t - T) * .004 }), "flip", "fade", .5, .15);
+      sfx(T + 2.75 + k * .45, "ding", k + i); });
+    sfx(T + 4.6, "whoosh"); sfx(T + 5.0, "check", i);
+  });
+
+  // all done
+  const TE2 = TE + .9;
+  show(words("Five jobs nobody wanted.", 120), TE2, TE + 3.4, { y: 60 }, "up", "up", .35, .2); sfx(TE2, "whoosh");
+  letters("Done.", 200, TE2 + .45, TE + 3.4, { y: -110, color: C.hi, stagger: .06 }); sfx(TE2 + .45, "hit");
+  letters("What's on yours?", 170, TE + 3.6, TE + 5.0, { stagger: .028 }); sfx(TE + 3.6, "whoosh");
+  // the end card, on highlighter
+  flareAt(TE2 + .4, TE + 3.4, (t) => ({ x: lerp(-300, 200, seg(t, TE2 + .4, TE + 3.4)), y: -330, s: .8, o: .7 * E.out3(seg(t, TE2 + .4, TE2 + .7)) * (1 - seg(t, TE + 3.1, TE + 3.4)) }), 1, .9);
+  const TF = TE + 5.0, endFlood = layer(W, H, (x, w, h) => { const g = x.createRadialGradient(w / 2, h * .5, 40, w / 2, h / 2, w * .6); g.addColorStop(0, "#0f1b2e"); g.addColorStop(1, "#05070b"); x.fillStyle = g; x.fillRect(0, 0, w, h); }, { res: .5 });
+  flareAt(TF, END + 1, (t) => ({ x: lerp(-900, 60, E.outExpo(seg(t, TF, TF + 1.2))), y: 330, s: 1.0, o: .8 * E.out3(seg(t, TF, TF + .3)) * (.85 + .15 * Math.sin(t * 2)) }), 1, 1);
+  endFlood.anim = (t) => t < TF ? null : { x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: -.02 * (1 - E.outExpo(seg(t, TF, TF + .5))), s: 1.06, sx: 1, sy: lerp(.08, 1, E.outExpo(seg(t, TF, TF + .5))), o: 1 };
+  sfx(TF, "marker"); sfx(TF + .25, "sting");
+  { const ew = letters("Elliot", 260, TF + .3, END + 1, { y: 70, stagger: .07, out: "cut" }); underline(ew, TF + .8, END + 1, { y: -42 }); }
+  show(words([["I build the boring bits, so you don't have to.", "#c9d6e6"]], 52, { weight: 500 }), TF + .6, END + 1, { y: -110 }, "up", "cut", .5);
+  show(words([["ennyw.vercel.app      github.com/Ennyw", "rgba(143,208,255,.85)"]], 36, { weight: 600 }), TF + 1.1, END + 1, { y: -260 }, "fade", "cut", .6);
+}
+
+// ================================================================ the score: 104 bpm in D, marimba and claps
+function score(ac, dest) {
+  const B = 60 / 104, nr = rng(11);
+  const master = ac.createDynamicsCompressor(); master.threshold.value = -14; master.ratio.value = 3.5; master.attack.value = .004; master.release.value = .18;
+  const vol = ac.createGain(); vol.gain.value = .75; master.connect(vol); vol.connect(dest);
+  const verbIn = ac.createGain(); verbIn.gain.value = .25; const conv = ac.createConvolver(), len = ac.sampleRate * 1.8, ir = ac.createBuffer(2, len, ac.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (nr() * 2 - 1) * Math.pow(1 - i / len, 3.5); } conv.buffer = ir; verbIn.connect(conv); conv.connect(master);
+  const noise = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate); { const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = nr() * 2 - 1; }
+  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  const outN = (node, verb = 0, pan = 0) => { const p = ac.createStereoPanner(); p.pan.value = pan; node.connect(p); p.connect(master); if (verb) { const v = ac.createGain(); v.gain.value = verb; p.connect(v); v.connect(verbIn); } };
+  const nz = (t, dur, type, f, qv, level, verb = 0, pan = 0, f2) => { const s = ac.createBufferSource(); s.buffer = noise; s.loop = true; const fl = ac.createBiquadFilter(); fl.type = type; fl.frequency.setValueAtTime(f, t); if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur); fl.Q.value = qv;
+    const gn = ac.createGain(); gn.gain.setValueAtTime(level, t); gn.gain.exponentialRampToValueAtTime(.0008, t + dur); s.connect(fl); fl.connect(gn); outN(gn, verb, pan); s.start(t, nr()); s.stop(t + dur + .02); };
+  const osc = (t, type, f, dur, level, a = .003, verb = 0, pan = 0, f2) => { const o = ac.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    const gn = ac.createGain(); gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(level, t + a); gn.gain.exponentialRampToValueAtTime(.0006, t + dur); o.connect(gn); outN(gn, verb, pan); o.start(t); o.stop(t + dur + .02); };
+  const marimba = (t, n, l = .1, pan = 0) => { osc(t, "sine", hz(n), .45, l, .002, .25, pan); osc(t, "sine", hz(n) * 4, .07, l * .35, .001, .1, pan); osc(t, "triangle", hz(n) * 2, .12, l * .2, .001, .1, pan); };
+  const kick = (t, l = .8) => { osc(t, "sine", 120, .35, l, .002, 0, 0, 45); nz(t, .01, "highpass", 3000, .7, l * .15); };
+  const clap = (t, l = .3) => { for (const d of [0, .011, .022]) nz(t + d, d === .022 ? .16 : .012, "bandpass", 1300, 1.1, l, .3); };
+  const shaker = (t, l = .05) => nz(t, .05, "highpass", 7000, .8, l, 0, .3);
+  const bass = (t, n, d, l = .32) => { osc(t, "triangle", hz(n), d, l, .005); osc(t, "sine", hz(n) / 2, d, l * .8, .005); };
+  const pad = (t, notes, d, l = .022) => { for (const n of notes) for (const det of [-7, 7]) { const o = ac.createOscillator(); o.type = "triangle"; o.frequency.value = hz(n); o.detune.value = det;
+    const gn = ac.createGain(); gn.gain.setValueAtTime(0, t); gn.gain.linearRampToValueAtTime(l, t + d * .3); gn.gain.linearRampToValueAtTime(0, t + d); o.connect(gn); outN(gn, .4); o.start(t); o.stop(t + d + .05); } };
+  const FX = {
+    tick: (t) => nz(t, .015, "bandpass", 3200 + nr() * 900, 3, .06),
+    paper: (t) => nz(t, .4, "bandpass", 1800, .6, .09, .2, 0, 600),
+    whoosh: (t) => nz(t - .05, .35, "bandpass", 500, 1, .12, .2, 0, 3500),
+    marker: (t) => { nz(t, .42, "bandpass", 2400, 6, .12, .1, 0, 3400); nz(t + .1, .3, "bandpass", 2900, 8, .06); },
+    flood: (t) => { nz(t, .5, "lowpass", 400, .7, .2, .3, 0, 3000); kick(t, .7); },
+    ding: (t, i = 0) => { marimba(t, [86, 90, 93, 88, 91, 95][i % 6], .14); marimba(t + .08, [93, 97, 98, 95, 98, 102][i % 6], .08); },
+    check: (t, i = 0) => { marimba(t, 81 + [0, 2, 4, 7, 9][i % 5], .16); marimba(t + .07, 88 + [0, 2, 4, 7, 9][i % 5], .12); nz(t, .02, "bandpass", 4000, 2, .12); },
+    pluck: (t, d = 0) => marimba(t, 86 + d * 10, .1),
+    hit: (t) => { kick(t, .9); clap(t, .35); marimba(t, 74, .15); marimba(t, 81, .12); },
+    sting: (t) => { kick(t, .9); [62, 66, 69, 74, 78, 81].forEach((n, k) => marimba(t + k * .06, n + 12, .13)); pad(t, [50, 57, 62, 66, 69], 4.2, .035); bass(t, 38, 2.5, .35); nz(t, 1.6, "highpass", 6000, .5, .06, .5); },
+  };
+  const prog = [[62, 66, 69], [59, 62, 66], [55, 59, 62], [57, 61, 64]], roots = [38, 35, 31, 33];
+  const TE = 4.4 + 5 * 5.8, BAR = 4 * B;
+  // intro: just the marimba, like someone humming while they write the list
+  for (let i = 0; i * B / 2 < 4.3; i++) { const ch = prog[Math.floor(i / 8) % 4]; marimba(i * B / 2, ch[i % 3] + 12 + (i % 4 === 3 ? 12 : 0), .07, i % 2 ? .3 : -.3); }
+  pad(0, prog[0], 4.4, .015);
+  // the groove: starts as the first job does
+  for (let bar = 0; ; bar++) { const t0 = 4.4 + bar * BAR; if (t0 >= TE) break; const ch = prog[bar % 4], rt = roots[bar % 4];
+    pad(t0, ch, BAR, .016);
+    for (let b = 0; b < 4; b++) { const t = t0 + b * B; if (t >= TE) break;
+      kick(t, b % 2 === 0 ? .85 : .55); if (b % 2) clap(t, .22);
+      shaker(t, .035); shaker(t + B / 2, .055);
+      bass(t, rt + (b === 3 ? 7 : 0), B * .8, .28); if (b === 1) bass(t + B * .75, rt + 12, B * .2, .18);
+      for (let s = 0; s < 2; s++) marimba(t + s * B / 2, ch[(b * 2 + s + bar) % 3] + 12 + (s && b % 2 ? 12 : 0), .065, s ? .35 : -.35);
+    }
+  }
+  // the end: the groove drops out, the list is done, then the name
+  for (let i = 0; i * B / 2 < 5.0; i++) marimba(TE + i * B / 2, prog[(Math.floor(i / 4) + 2) % 4][i % 3] + 12, .07, i % 2 ? .3 : -.3);
+  pad(TE, prog[2], 2.5, .02); pad(TE + 2.5, prog[3], 2.6, .024);
+  for (const [t, type, a] of SFX) FX[type]?.(t, a);
+}
+
+// ================================================================ render
+async function frameAt(t) {
+  for (const f of ASYNC) await f(t);
+  scene.background = new THREE.Color(bgAt(t));
+  bloom.strength = .35;
+  // motion blur: the frame is the average of several moments across the shutter
+  const shutter = .55 / FPS;
+  og.globalCompositeOperation = "source-over";
+  for (let i = 0; i < SUB; i++) {
+    const ts = SUB > 1 ? t - shutter / 2 + shutter * i / (SUB - 1) : t;
+    apply(ts); composer.render();
+    og.globalAlpha = 1 / (i + 1); og.drawImage(renderer.domElement, 0, 0);
+  }
+  og.globalAlpha = 1;
+  // a touch of grain over everything
+  og.globalAlpha = .045; og.globalCompositeOperation = "overlay"; og.drawImage(GR, -(t * 331) % 512, -(t * 173) % 512, 2600, 2600); og.globalAlpha = 1; og.globalCompositeOperation = "source-over";
+}
+async function ready() {
+  await document.fonts.ready;
+  await Promise.all([F(100, 500), F(100, 600), F(100, 700), F(100, 800), MONO(40, 500), MONO(40, 700)].map((f) => document.fonts.load(f)));
+  for (const k of ["kc", "maitre", "diskmind", "gigsy"]) await loadTake(k);
+  build();
+}
+const b64 = (u8) => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
+async function render() {
+  await ready();
+  const from = +(q.get("from") || 0), to = +(q.get("to") || END), ow = +(q.get("w") || W), oh = Math.round(ow * 9 / 16);
+  const oc = document.createElement("canvas"); oc.width = ow; oc.height = oh; const ocx = oc.getContext("2d");
+  const N = Math.round((to - from) * FPS), video = [], audio = []; let vdesc = null, adesc = null, failed = null;
+  const venc = new VideoEncoder({ output: (c, m) => { if (m?.decoderConfig?.description) vdesc = new Uint8Array(m.decoderConfig.description); const b = new Uint8Array(c.byteLength); c.copyTo(b); video.push({ b, key: c.type === "key", ts: c.timestamp }); }, error: (e) => { failed = e; } });
+  venc.configure({ codec: ow > 1280 ? "avc1.640028" : "avc1.64001f", width: ow, height: oh, bitrate: +(q.get("br") || 16e6), framerate: FPS, avc: { format: "avc" }, latencyMode: "quality" });
+  for (let i = 0; i < N; i++) {
+    await frameAt(from + i / FPS); ocx.drawImage(out, 0, 0, ow, oh);
+    const vf = new VideoFrame(oc, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) }); venc.encode(vf, { keyFrame: i % (FPS * 2) === 0 }); vf.close();
+    while (venc.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 2));
+    if (i % 30 === 0) document.title = `frame ${i} of ${N}`; if (failed) throw failed;
+  }
+  await venc.flush();
+  const len = N / FPS, oac = new OfflineAudioContext(2, Math.ceil(48000 * len), 48000);
+  if (q.get("audio") !== "0") { const tmp = new OfflineAudioContext(2, Math.ceil(48000 * END), 48000); score(tmp, tmp.destination); const whole = await tmp.startRendering(); const src = oac.createBufferSource(); src.buffer = whole; src.connect(oac.destination); src.start(0, from); }
+  const buf = await oac.startRendering();
+  const aenc = new AudioEncoder({ output: (c, m) => { if (m?.decoderConfig?.description) adesc = new Uint8Array(m.decoderConfig.description); const b = new Uint8Array(c.byteLength); c.copyTo(b); audio.push({ b }); }, error: (e) => { failed = e; } });
+  aenc.configure({ codec: "mp4a.40.2", sampleRate: 48000, numberOfChannels: 2, bitrate: 192000 });
+  const Lc = buf.getChannelData(0), Rc = buf.getChannelData(1);
+  for (let s = 0; s < buf.length; s += 48000) { const n = Math.min(48000, buf.length - s), data = new Float32Array(n * 2); data.set(Lc.subarray(s, s + n), 0); data.set(Rc.subarray(s, s + n), n);
+    const ad = new AudioData({ format: "f32-planar", sampleRate: 48000, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(s * 1e6 / 48000), data }); aenc.encode(ad); ad.close(); }
+  await aenc.flush(); if (failed) throw failed;
+  const reordered = video.some((v, i) => i && v.ts < video[i - 1].ts);
+  const head = new TextEncoder().encode(JSON.stringify({ fps: FPS, width: ow, height: oh, reordered, vdesc: b64(vdesc), adesc: adesc ? b64(adesc) : null, video: video.map((v) => [v.b.length, v.key ? 1 : 0]), audio: audio.map((a) => a.b.length) }));
+  const hl = new Uint8Array(4); new DataView(hl.buffer).setUint32(0, head.length);
+  await fetch("/encoded?name=" + encodeURIComponent(q.get("name") || "film"), { method: "POST", body: new Blob([hl, head, ...video.map((v) => v.b), ...audio.map((a) => a.b)]) });
+  document.title = "saved";
+}
+async function still() {
+  await ready();
+  const ts = q.get("still").split(",").map(Number), name = q.get("name") || "still";
+  for (let i = 0; i < ts.length; i++) { await frameAt(ts[i]); const b = await new Promise((r) => out.toBlob(r, "image/jpeg", .85));
+    await fetch(`/still?last=${i === ts.length - 1 ? 1 : 0}&name=` + encodeURIComponent(ts.length > 1 ? `${name}-${i}` : name), { method: "POST", body: b }); }
+  document.title = "saved";
+}
+const fail = (e) => { document.title = "error"; fetch("/error", { method: "POST", body: String(e && e.stack || e) }); };
+window.addEventListener("error", (e) => fail(e.error || e.message));
+if (q.has("render")) render().catch(fail); else if (q.has("still")) still().catch(fail);
+else ready().then(async () => { await frameAt(+(q.get("t") || 0)); document.title = "ready"; }).catch(fail);
+</script>
+</body>
+</html>

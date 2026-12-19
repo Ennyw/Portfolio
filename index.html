@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6f5f1">
 <meta property="og:title" content="elliot :: software developer">
 <meta property="og:description" content="Self-taught software developer. I like seeing ideas all the way through — from the first sketch to something people can use.">
-<meta property="og:image" content="img/kc-today.png">
+<meta property="og:image" content="https://ennyw.vercel.app/media/film-poster.jpg">
 <link rel="icon" href="img/me.png">
 <script>
 (function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})();
@@ -394,6 +394,7 @@ footer .wrap{align-items:flex-end}
 
     <div class="btns">
       <a class="k go" href="#work">see my work &darr;</a>
+      <button class="k" type="button" data-video="media/film.mp4">&#9654; play the film (43 s)</button>
       <a class="k" href="https://github.com/Ennyw/Ennyw/discussions/new?category=general" target="_blank" rel="noopener">get in touch &rarr;</a>
     </div>
     <p class="scrollme" aria-hidden="true">scroll<b>&darr;</b></p>
@@ -435,11 +436,11 @@ footer .wrap{align-items:flex-end}
           </div>
         </div>
         <div class="side">
-          <div class="art" tabindex="0" role="button" aria-label="KC's Today screen. Activate to show the screenshot." data-light="img/kc-today.png" data-dark="img/kc-today-dark.png" style="aspect-ratio:2160/1440"></div>
+          <div class="art" tabindex="0" role="button" aria-label="KC's Today screen. Activate to show the screenshot." data-light="img/kc-today.webp" data-dark="img/kc-today-dark.webp" style="aspect-ratio:2160/1440"></div>
           <div class="art-cap"><span>kc/today.png</span><span class="hint">hover to develop</span></div>
           <div class="more">
-            <div><div class="art" tabindex="0" role="button" aria-label="KC's sealed records" data-light="img/kc-records.png" data-dark="img/kc-records.png" style="aspect-ratio:1920/1230"></div><div class="art-cap"><span>records.png</span></div></div>
-            <div><div class="art" tabindex="0" role="button" aria-label="KC's allergen matrix" data-light="img/kc-allergens.png" data-dark="img/kc-allergens.png" style="aspect-ratio:1920/1230"></div><div class="art-cap"><span>allergens.png</span></div></div>
+            <div><div class="art" tabindex="0" role="button" aria-label="KC's sealed records" data-light="img/kc-records.webp" data-dark="img/kc-records.webp" style="aspect-ratio:1920/1230"></div><div class="art-cap"><span>records.png</span></div></div>
+            <div><div class="art" tabindex="0" role="button" aria-label="KC's allergen matrix" data-light="img/kc-allergens.webp" data-dark="img/kc-allergens.webp" style="aspect-ratio:1920/1230"></div><div class="art-cap"><span>allergens.png</span></div></div>
           </div>
           <p class="swipe" aria-hidden="true">&larr; swipe for more &rarr;</p>
           <canvas class="scene" data-scene="fridge" aria-hidden="true"></canvas>
@@ -467,11 +468,11 @@ footer .wrap{align-items:flex-end}
           </div>
         </div>
         <div class="side">
-          <div class="art" tabindex="0" role="button" aria-label="The Maitre inbox with a drafted reply. Activate to show the screenshot." data-light="img/maitre-dashboard.png" data-dark="img/maitre-dashboard-dark.png" style="aspect-ratio:1360/1000"></div>
+          <div class="art" tabindex="0" role="button" aria-label="The Maitre inbox with a drafted reply. Activate to show the screenshot." data-light="img/maitre-dashboard.webp" data-dark="img/maitre-dashboard-dark.webp" style="aspect-ratio:1360/1000"></div>
           <div class="art-cap"><span>maitre/inbox.png</span><span class="hint">hover to develop</span></div>
           <div class="more">
-            <div><div class="art" tabindex="0" role="button" aria-label="Maitre insights" data-light="img/maitre-insights.png" data-dark="img/maitre-insights.png" style="aspect-ratio:1360/1000"></div><div class="art-cap"><span>insights.png</span></div></div>
-            <div><div class="art" tabindex="0" role="button" aria-label="Maitre regulars" data-light="img/maitre-regulars.png" data-dark="img/maitre-regulars.png" style="aspect-ratio:1360/900"></div><div class="art-cap"><span>regulars.png</span></div></div>
+            <div><div class="art" tabindex="0" role="button" aria-label="Maitre insights" data-light="img/maitre-insights.webp" data-dark="img/maitre-insights.webp" style="aspect-ratio:1360/1000"></div><div class="art-cap"><span>insights.png</span></div></div>
+            <div><div class="art" tabindex="0" role="button" aria-label="Maitre regulars" data-light="img/maitre-regulars.webp" data-dark="img/maitre-regulars.webp" style="aspect-ratio:1360/900"></div><div class="art-cap"><span>regulars.png</span></div></div>
           </div>
           <p class="swipe" aria-hidden="true">&larr; swipe for more &rarr;</p>
           <canvas class="scene" data-scene="bell" aria-hidden="true"></canvas>
@@ -997,7 +998,7 @@ if('IntersectionObserver' in window&&!reduce){
 /* ---------- video ---------- */
 var dlg=document.getElementById('vd'),vid=document.getElementById('vid');
 [].forEach.call(document.querySelectorAll('[data-video]'),function(b){b.addEventListener('click',function(){
-  if(!vid.getAttribute('src'))vid.src=b.dataset.video;
+  if(vid.getAttribute('src')!==b.dataset.video)vid.src=b.dataset.video;
   if(dlg.showModal){dlg.showModal();vid.play().catch(function(){})}else location.href=b.dataset.video;
 })});
 dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('[data-close]')){vid.pause();dlg.close()}});

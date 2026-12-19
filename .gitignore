@@ -1,2 +1,6 @@
 .vercel
 .env*
+film/footage/
+film/stock/
+film/vendor/
+film/out/

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Elliot · Software developer">
 <meta property="og:description" content="Self-taught software developer. I like seeing ideas all the way through — from the first sketch to something people can use.">
-<meta property="og:image" content="img/kc-today.png">
+<meta property="og:image" content="https://ennyw.vercel.app/media/film-poster.jpg">
 <link rel="icon" href="img/me.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -218,6 +218,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:
 footer a:hover{color:var(--red)}
 footer .colo{font-style:italic;font-family:var(--serif);font-size:14px}
 
+/* ---------- the cover film and the clips ---------- */
+.cover{margin:0 0 clamp(40px,6vw,72px)}
+.cframe{position:relative;border:1px solid var(--rule);background:#14120f;overflow:hidden;aspect-ratio:16/9}
+.cframe video{display:block;width:100%;height:100%;object-fit:cover}
+.cover .watch{position:absolute;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);margin:0;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.cover .watch small{font:12px var(--mono);opacity:.7;margin-left:10px;letter-spacing:0;text-transform:none}
+.cover figcaption,.brief figcaption{display:flex;justify-content:space-between;gap:16px;font:12px/1.4 var(--mono);color:var(--mute);padding-top:10px}
+.cover figcaption b{color:var(--ink);font-weight:600}
+.plate.clip{grid-column:2/12}
+.plate.clip video{display:block;width:100%;height:auto;aspect-ratio:16/10;background:var(--plate)}
+.plate.clip .pull{right:auto;left:calc(-10% - 12px);width:min(340px,34%)}
+.more{padding:clamp(48px,7vw,96px) 0 clamp(24px,4vw,48px);border-bottom:1px solid var(--rule)}
+.briefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,36px);margin-top:clamp(28px,4vw,48px)}
+.brief .frame{border:1px solid var(--rule);background:var(--plate);overflow:hidden;aspect-ratio:16/10;margin-bottom:16px}
+.brief .frame video{display:block;width:100%;height:100%;object-fit:cover}
+.brief h3{font:400 clamp(34px,3.2vw,48px)/1 var(--serif);letter-spacing:-.04em;margin:8px 0 10px}
+.brief p{font-size:15.5px;color:var(--ink2);max-width:44ch}
+.brief .acts{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
+.term{background:#0e0d0b;display:flex;align-items:center;padding:clamp(14px,1.6vw,22px)}
+.term code{white-space:pre;font:clamp(10.5px,.92vw,13.5px)/1.85 var(--mono);color:#d9d1c1}
+.term code i{color:#f0503f;font-style:normal}.term code span{color:#a1978a}.term code em{color:#7fc48a;font-style:normal}
+.term code b{display:inline-block;margin-top:6px;background:#f0503f;color:#14120f;padding:1px 10px;letter-spacing:.12em}
+@media (max-width:900px){.briefs{grid-template-columns:1fr}.plate.clip{grid-column:1/-1}}
+
 /* ---------- video dialog ---------- */
 dialog{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);width:100%;margin:auto}
 dialog::backdrop{background:rgba(20,18,15,.8);backdrop-filter:blur(6px)}
@@ -415,7 +439,7 @@ h2.split.in .w{opacity:1;transform:none}
     <h1 aria-label="Elliot builds it all."><span class="l"><span>Elliot<span class="dot">.</span></span></span><span class="l"><span><em id="builds">builds</em> it all.</span></span></h1>
     <p class="dek rv d1">From the first sketch to the installer that updates itself.</p>
     <div class="byline rv d2">
-      <p>Self-taught and shipping from day one, I work mostly in <b>TypeScript, React and Python</b>. I ship the whole thing: the product, the installer that updates itself, the tests that run on every push, and a demo anyone can open. Two products so far, and each one started as a real problem someone described to me.</p>
+      <p>Self-taught and shipping from day one, I work mostly in <b>TypeScript, React and Python</b>. I ship the whole thing: the product, the installer that updates itself, the tests that run on every push, and a demo anyone can open. Five projects so far, from kitchen software to on-device AI, and each one started as a real problem.</p>
       <div class="by"><img src="img/me.png" alt="" width="30" height="30">Words &amp; code by Elliot</div>
     </div>
     <div class="cta rv d3">
@@ -425,6 +449,16 @@ h2.split.in .w{opacity:1;transform:none}
       <span class="stamp" aria-hidden="true">Shipped · Tested<br>· Signed ·</span>
     </div>
   </div>
+
+  <figure class="cover rv" id="film">
+    <div class="cframe">
+      <video class="loop" muted loop playsinline preload="none" poster="media/film-loop-poster.jpg" aria-label="A silent preview of the film: a to-do list of boring jobs, the first one handed to KC">
+        <source src="media/film-loop.mp4" type="video/mp4">
+      </video>
+      <button class="btn watch" type="button" data-video="media/film.mp4" data-label="The cover film"><span class="pi"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg></span>Watch the film<small>43 s, with sound</small></button>
+    </div>
+    <figcaption><span><b>The cover film.</b> Five boring jobs, five projects that do them. Real app recordings with made-up data.</span><span class="hide-sm">Rendered in code, score included</span></figcaption>
+  </figure>
 
   <div class="ticker rv">
     <div><b>2</b><span>Windows apps shipped that install without admin rights and update themselves</span></div>
@@ -458,13 +492,12 @@ h2.split.in .w{opacity:1;transform:none}
           <a class="lnk" href="https://github.com/Ennyw/kc-kitchen-check" target="_blank" rel="noopener">Code on GitHub</a>
         </div>
       </div>
-      <figure class="plate rv">
+      <figure class="plate clip rv">
         <div class="frame">
-          <div class="tour"><button class="btn" type="button" data-video="https://ennyw.github.io/kc-kitchen-check/docs/kc-tour.mp4"><span class="pi"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg></span>Watch the 1-minute tour</button></div>
-          <img class="light-only shot" src="img/kc-today.png" alt="KC's Today screen: the next job, today's figures and the day's checks" width="2160" height="1440" loading="lazy">
-          <img class="dark-only shot" src="img/kc-today-dark.png" alt="KC's Today screen in dark mode" width="2160" height="1440" loading="lazy">
+          <div class="tour"><button class="btn" type="button" data-video="https://ennyw.github.io/kc-kitchen-check/docs/kc-tour.mp4" data-label="KC tour video"><span class="pi"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l7 4-7 4z"/></svg></span>Watch the 1-minute tour</button></div>
+          <video class="loop" muted loop playsinline preload="none" poster="media/kc.jpg" width="1120" height="700" aria-label="KC in use: a cook types three readings in one sentence and KC turns them into three signed records"><source src="media/kc.mp4" type="video/mp4"></video>
         </div>
-        <figcaption><span><b>Plate 1.</b> The Today screen: the next job, today's figures and the day's checks.</span><span class="hide-sm">KC, light &amp; dark</span></figcaption>
+        <figcaption><span><b>Plate 1.</b> One sentence, three records: KC reads what the cook typed, then signs and seals each one.</span><span class="hide-sm">Recorded in the live demo</span></figcaption>
         <blockquote class="pull">“Every record is <b>hash-chained</b> to the one before it, so nothing can be quietly changed.”<cite>On the records</cite></blockquote>
       </figure>
       <div class="points">
@@ -490,13 +523,13 @@ h2.split.in .w{opacity:1;transform:none}
       <div class="story" id="kc-story">
         <div class="story-head"><span>A day with KC</span><span class="hide-sm">Keep scrolling</span></div>
         <div class="story-steps">
-          <div class="step on" data-step="0"><div class="sn">07:30 · Open up</div><h4>The next job, in <em>kitchen order.</em></h4><p>Fridge temps and deliveries first, then opening checks and the rest of the day. Whoever picks up the tablet sees exactly what to do next.</p><div class="simg"><img src="img/kc-today.png" alt="KC's Today screen" loading="lazy"></div></div>
-          <div class="step" data-step="1"><div class="sn">14:00 · Inspector at the door</div><h4>Every record signed, timed and <em>sealed.</em></h4><p>Each record is fingerprinted with the one before it, so nothing can be quietly changed. One tap builds the whole inspector pack.</p><div class="simg"><img src="img/kc-records.png" alt="KC's sealed records" loading="lazy"></div></div>
-          <div class="step" data-step="2"><div class="sn">19:30 · Busy service</div><h4>“Can I eat this?” <em>answered in a tap.</em></h4><p>The 14 allergens for every dish. Tap what a guest can't eat and KC shows what's safe, so front of house never has to guess.</p><div class="simg"><img src="img/kc-allergens.png" alt="KC's allergen finder" loading="lazy"></div></div>
+          <div class="step on" data-step="0"><div class="sn">07:30 · Open up</div><h4>The next job, in <em>kitchen order.</em></h4><p>Fridge temps and deliveries first, then opening checks and the rest of the day. Whoever picks up the tablet sees exactly what to do next.</p><div class="simg"><img src="img/kc-today.webp" alt="KC's Today screen" loading="lazy"></div></div>
+          <div class="step" data-step="1"><div class="sn">14:00 · Inspector at the door</div><h4>Every record signed, timed and <em>sealed.</em></h4><p>Each record is fingerprinted with the one before it, so nothing can be quietly changed. One tap builds the whole inspector pack.</p><div class="simg"><img src="img/kc-records.webp" alt="KC's sealed records" loading="lazy"></div></div>
+          <div class="step" data-step="2"><div class="sn">19:30 · Busy service</div><h4>“Can I eat this?” <em>answered in a tap.</em></h4><p>The 14 allergens for every dish. Tap what a guest can't eat and KC shows what's safe, so front of house never has to guess.</p><div class="simg"><img src="img/kc-allergens.webp" alt="KC's allergen finder" loading="lazy"></div></div>
         </div>
         <div class="story-pin" aria-hidden="true">
           <div class="story-frame">
-            <img class="on" src="img/kc-today.png" alt="" data-i="0"><img src="img/kc-records.png" alt="" data-i="1"><img src="img/kc-allergens.png" alt="" data-i="2">
+            <img class="on" src="img/kc-today.webp" alt="" data-i="0"><img src="img/kc-records.webp" alt="" data-i="1"><img src="img/kc-allergens.webp" alt="" data-i="2">
           </div>
           <div class="story-cap"><span id="scap">Plate 2. Today, 07:30</span><span class="pg"><i class="on"></i><i></i><i></i></span></div>
         </div>
@@ -519,12 +552,11 @@ h2.split.in .w{opacity:1;transform:none}
           <a class="lnk" href="https://github.com/Ennyw/maitre" target="_blank" rel="noopener">Code on GitHub</a>
         </div>
       </div>
-      <figure class="plate rv">
+      <figure class="plate clip rv">
         <div class="frame">
-          <img class="light-only shot" src="img/maitre-dashboard.png" alt="The Maitre inbox with a drafted reply" width="1360" height="1000" loading="lazy">
-          <img class="dark-only shot" src="img/maitre-dashboard-dark.png" alt="The Maitre inbox in dark mode" width="1360" height="1000" loading="lazy">
+          <video class="loop" muted loop playsinline preload="none" poster="media/maitre.jpg" width="1120" height="700" aria-label="Maitre in use: a complaint held for a person, then a drafted reply waiting for a yes"><source src="media/maitre.mp4" type="video/mp4"></video>
         </div>
-        <figcaption><span><b>Plate 3.</b> The inbox: a drafted reply waiting for a yes.</span><span class="hide-sm">Maitre, in the brand's colours</span></figcaption>
+        <figcaption><span><b>Plate 3.</b> A complaint held for a person, then a drafted reply waiting for a yes.</span><span class="hide-sm">Made-up reviews</span></figcaption>
         <blockquote class="pull">“Anything risky goes to <b>a person</b>, whatever the AI says.”<cite>On triage</cite></blockquote>
       </figure>
       <div class="points">
@@ -547,11 +579,47 @@ h2.split.in .w{opacity:1;transform:none}
       </figure>
       <div class="gallery">
         <p class="gallery-head rv">Also inside: a six-step setup guide, white-label colours, guest history and weekly insights.</p>
-        <figure class="rv"><div class="frame"><img src="img/maitre-insights.png" alt="Maitre insights: reviews per week and rating trend" width="1360" height="1000" loading="lazy"></div><figcaption><b>Fig. a</b> · Insights: trends and rising complaints</figcaption></figure>
-        <figure class="rv d1"><div class="frame"><img src="img/maitre-regulars.png" alt="Maitre regulars page" width="1360" height="900" loading="lazy"></div><figcaption><b>Fig. b</b> · Regulars: who keeps coming back</figcaption></figure>
-        <figure class="rv d2"><div class="frame"><img src="img/maitre-dashboard-dark.png" alt="Maitre in dark mode" width="1360" height="1000" loading="lazy"></div><figcaption><b>Fig. c</b> · Light and dark, in the brand's colours</figcaption></figure>
+        <figure class="rv"><div class="frame"><img src="img/maitre-insights.webp" alt="Maitre insights: reviews per week and rating trend" width="1360" height="1000" loading="lazy"></div><figcaption><b>Fig. a</b> · Insights: trends and rising complaints</figcaption></figure>
+        <figure class="rv d1"><div class="frame"><img src="img/maitre-regulars.webp" alt="Maitre regulars page" width="1360" height="900" loading="lazy"></div><figcaption><b>Fig. b</b> · Regulars: who keeps coming back</figcaption></figure>
+        <figure class="rv d2"><div class="frame"><img src="img/maitre-dashboard-dark.webp" alt="Maitre in dark mode" width="1360" height="1000" loading="lazy"></div><figcaption><b>Fig. c</b> · Light and dark, in the brand's colours</figcaption></figure>
       </div>
     </article>
+
+    <div class="more" id="more">
+      <div class="shead">
+        <div class="kicker rv">Also in this issue · Shorter reads</div>
+        <h2 class="rv d1">Three more, from your disk <em>to the blockchain.</em></h2>
+      </div>
+      <div class="briefs">
+        <article class="brief rv" aria-labelledby="dm-h">
+          <div class="frame"><video class="loop" muted loop playsinline preload="none" poster="media/diskmind.jpg" width="1120" height="700" aria-label="DiskMind in use: a search for a train ticket finds a file called document (3).pdf, then a folder of 27 files is tidied"><source src="media/diskmind.mp4" type="video/mp4"></video></div>
+          <span class="kicker">03 · On-device AI app for Windows</span>
+          <h3 id="dm-h">DiskMind</h3>
+          <p>Find any file by describing it, tidy folders by what's inside each file, and see what's filling your disk. The AI runs on your own PC, nothing is uploaded, and every tidy can be undone.</p>
+          <div class="acts"><a class="lnk" href="https://github.com/Ennyw/diskmind/releases/latest" target="_blank" rel="noopener">Download for Windows</a><a class="lnk" href="https://github.com/Ennyw/diskmind" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="brief rv d1" aria-labelledby="gg-h">
+          <div class="frame"><video class="loop" muted loop playsinline preload="none" poster="media/gigsy.jpg" width="1120" height="700" aria-label="Gigsy in use: the bounty board, then a bounty's details"><source src="media/gigsy.mp4" type="video/mp4"></video></div>
+          <span class="kicker">04 · Web app and Aiken smart contracts</span>
+          <h3 id="gg-h">Gigsy</h3>
+          <p>An open-source bounty board for Cardano. Rewards are locked in an on-chain escrow script before the work starts, so the money is there when you finish.</p>
+          <div class="acts"><a class="lnk" href="https://gigsy-demo.vercel.app" target="_blank" rel="noopener">Open the demo</a><a class="lnk" href="https://github.com/Ennyw/Gigsy" target="_blank" rel="noopener">Code</a></div>
+        </article>
+        <article class="brief rv d2" aria-labelledby="cl-h">
+          <div class="frame term" role="img" aria-label="A terminal: compact-lab-mcp checks a contract and prints READY">
+            <code><i>$</i> npx compact-lab-mcp check hello.compact
+<span>Compiling hello.compact</span>          ok
+<span>Artifacts verified</span>      4 circuits
+<em>Cost gate: PASSED</em>  max-k 11, 3.0 KB
+<b>READY</b></code>
+          </div>
+          <span class="kicker">05 · MCP server and CLI on npm</span>
+          <h3 id="cl-h">Compact Lab</h3>
+          <p>Gives AI coding agents real tools for Midnight's Compact language: compile, read the errors, measure circuit cost and fail the build when a contract gets more expensive.</p>
+          <div class="acts"><a class="lnk" href="https://www.npmjs.com/package/compact-lab-mcp" target="_blank" rel="noopener">On npm</a><a class="lnk" href="https://github.com/Ennyw/compact-lab-mcp" target="_blank" rel="noopener">Code</a></div>
+        </article>
+      </div>
+    </div>
   </section>
 
   <!-- ABOUT -->
@@ -737,10 +805,18 @@ h2.split.in .w{opacity:1;transform:none}
   // video
   var dlg=document.getElementById('vd'),vid=document.getElementById('vid');
   document.querySelectorAll('[data-video]').forEach(function(b){b.addEventListener('click',function(){
-    if(!vid.src)vid.src=b.dataset.video;
+    if(vid.getAttribute('src')!==b.dataset.video){vid.src=b.dataset.video}
+    dlg.setAttribute('aria-label',b.dataset.label||'Video');
     if(dlg.showModal){dlg.showModal();vid.play().catch(function(){})}else{location.href=b.dataset.video}
   })});
   function closeV(){vid.pause();dlg.close()}
+  // the silent loops: load and play while on screen, pause when not; a still poster for reduced motion
+  var loops=document.querySelectorAll('video.loop');
+  if(!reduce&&'IntersectionObserver' in window){
+    var lo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+      if(e.isIntersecting){if(v.preload==='none'){v.preload='auto';v.load()}v.play().catch(function(){})}else{v.pause()}})},{threshold:.25});
+    loops.forEach(function(v){lo.observe(v)});
+  }
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('[data-close]'))closeV()});
   dlg.addEventListener('close',function(){vid.pause()});
 })();
