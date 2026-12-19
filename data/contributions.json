@@ -1,6 +1,19 @@
 {
-  "updated": "2026-12-18T12:40:00Z",
+  "updated": "2026-12-19T21:13:38.159Z",
   "items": [
+    {
+      "title": "winget-pkgs",
+      "short": "New package: Ennyw.DiskMind version 1.7.0",
+      "repo": "microsoft/winget-pkgs",
+      "ref": "PR 511691",
+      "pr": "microsoft/winget-pkgs#511691",
+      "url": "https://github.com/microsoft/winget-pkgs/pull/511691",
+      "desc": "New package: Ennyw.DiskMind version 1.7.0",
+      "status": "open",
+      "detail": "awaiting review",
+      "auto": true,
+      "hidden": true
+    },
     {
       "title": "Midnight Expert plugin",
       "short": "propose a Compact Lab plugin for Midnight Expert",
