@@ -1,6 +1,19 @@
 {
-  "updated": "2026-12-19T21:13:38.159Z",
+  "updated": "2026-12-20T04:54:39.666Z",
   "items": [
+    {
+      "title": "midnight-docs",
+      "short": "Add Compact Lab MCP to the community AI tools",
+      "repo": "midnightntwrk/midnight-docs",
+      "ref": "PR 1829",
+      "pr": "midnightntwrk/midnight-docs#1829",
+      "url": "https://github.com/midnightntwrk/midnight-docs/pull/1829",
+      "desc": "Add Compact Lab MCP to the community AI tools",
+      "status": "open",
+      "detail": "awaiting review",
+      "auto": true,
+      "hidden": true
+    },
     {
       "title": "winget-pkgs",
       "short": "New package: Ennyw.DiskMind version 1.7.0",
