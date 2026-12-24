@@ -12,7 +12,7 @@
 <link rel="icon" href="img/me.png">
 <script>
 (function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})();
-try{if(/[?&]nerd/.test(location.search))localStorage.setItem('mode','nerd');else if(localStorage.getItem('mode')==='classic')location.replace('classic.html')}catch(e){}
+try{if(/[?&]choose/.test(location.search)){localStorage.removeItem('mode');sessionStorage.removeItem('booted');history.replaceState(null,'',location.pathname)}else if(/[?&]nerd/.test(location.search))localStorage.setItem('mode','nerd');else if(localStorage.getItem('mode')==='classic')location.replace('classic.html')}catch(e){}
 </script>
 <style>
 :root{
@@ -379,10 +379,14 @@ dialog{border-radius:16px;overflow:hidden}
 .reel video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#06070a}
 @media (max-width:640px){.reel-bar .reel-t{display:none}.reel-win{border-radius:14px}}
 </style>
+<link rel="stylesheet" href="normal/nerd.css">
+<link rel="modulepreload" href="normal/three.js">
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('gl')}catch(e){}</script>
 </head>
 <body>
 <div id="boot" aria-hidden="true"><pre id="bootTxt"></pre></div>
 <canvas id="fx" aria-hidden="true"></canvas>
+
 
 <header class="nav" id="nav">
   <div class="wrap">
@@ -431,21 +435,35 @@ dialog{border-radius:16px;overflow:hidden}
     </ul>
   </div>
 
-  <figure class="reel rv" id="film">
-    <div class="reel-win">
-      <div class="reel-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="reel-t">film.mp4 <span class="f">·</span> things nobody wants to do <span class="f">·</span> 43 s</span><button class="k" id="sound" type="button" aria-pressed="false">sound on</button></div>
-      <video id="cover" muted loop playsinline preload="auto" poster="media/film-cover.jpg" aria-label="The cover film: a to-do list of boring jobs, each one ticked off by a project"><source src="media/film.mp4" type="video/mp4"></video>
-    </div>
-    <figcaption class="art-cap"><span>five boring jobs, five projects that do them</span><span>real recordings, made-up data, rendered in code</span></figcaption>
-  </figure>
+  <section class="act" id="film">
+    <div class="stage " data-stage="crt"><div class="pin">
+      <div class="anchor" data-blocks><video class="feed" muted loop playsinline preload="none" poster="media/film-loop-poster.jpg" tabindex="-1" aria-hidden="true"><source src="media/film-loop.mp4" type="video/mp4"></video><div class="art flat" role="img" aria-label="The cover film: a to-do list of boring jobs, each one ticked off by a project" data-light="media/film-loop-poster.jpg" data-dark="media/film-loop-poster.jpg" style="aspect-ratio:1120/700"></div></div>
+      <div class="copy">
+        <p class="cmd"><span class="a">~ $</span> ./elliot --build</p>
+        <h3 class="sr">Elliot builds it all</h3><pre class="blk" data-blk="BUILDS IT ALL" aria-hidden="true"></pre>
+        <div class="swap"><p class="job">Nobody wants to do the boring jobs. <b>So I build things that do them.</b></p><div class="what"><p>Five boring jobs, five projects that do them. Real recordings of the real apps, made-up data, played back in characters.</p><div class="btns"><button class="k go" type="button" data-video="media/film.mp4">&#9654; play the film (43 s)</button></div><p class="tip m" aria-hidden="true">tap the screen to develop it</p></div></div>
+      </div>
+    </div></div>
+  </section>
 
   <!-- WORK -->
   <section id="work">
     <p class="label rv"><span class="a">01</span> // selected work</p>
     <h2 class="sr">Work</h2>
     <pre class="blk rv" data-blk="WORK" aria-hidden="true"></pre>
-    <p class="intro rv">Two products, built end to end. Each started as a real problem someone described to me; I designed, built, tested and shipped both, from the interface down to the installer. The screens are rendered in ASCII from real screenshots. <span class="a pc-only">Hover or tap one to develop it.</span><span class="a ph-only">Scroll and watch them develop.</span></p>
+    <p class="intro rv">Two products, built end to end. Each started as a real problem someone described to me; I designed, built, tested and shipped both, from the interface down to the installer. Then three more, from your disk to the blockchain. Everything you see is drawn in characters: <span class="a">tap a shape to knock it over, tap a screen to develop it.</span></p>
 
+  </section>
+
+  <section class="act" id="kc" data-term="kc">
+    <div class="stage " data-stage="fridge"><div class="pin">
+      <div class="anchor" data-blocks><video class="feed" muted loop playsinline preload="none" poster="media/kc.jpg" tabindex="-1" aria-hidden="true"><source src="media/kc.mp4" type="video/mp4"></video><div class="art flat" role="img" aria-label="KC in use" data-light="media/kc.jpg" data-dark="media/kc.jpg" style="aspect-ratio:1120/700"></div></div>
+      <div class="copy">
+        <p class="cmd"><span class="a">~ $</span> ./kc --kitchen-check</p>
+        <h3 class="sr">KC, Kitchen Check</h3><pre class="blk" data-blk="KC" aria-hidden="true"></pre>
+        <div class="swap"><p class="job">Nobody wants to write down <b>every fridge temperature.</b></p><div class="what"><p>Food-safety records that follow a kitchen's day. KC puts the next job in front of whoever holds the tablet, seals every record, and works with no signal.</p><div class="btns"><a class="k go" href="https://ennyw.github.io/kc-kitchen-check/?demo" target="_blank" rel="noopener">open the live demo</a><a class="k" href="https://github.com/Ennyw/kc-kitchen-check" target="_blank" rel="noopener">source</a></div><p class="tip m" aria-hidden="true">tap the screen to develop it</p></div></div>
+      </div>
+    </div></div>
     <div class="box rv" data-title="kc :: kitchen check">
       <div class="case">
         <div>
@@ -480,6 +498,17 @@ dialog{border-radius:16px;overflow:hidden}
       </div>
     </div>
 
+  </section>
+
+  <section class="act" id="maitre" data-term="maitre">
+    <div class="stage " data-stage="bell"><div class="pin">
+      <div class="anchor" data-blocks><video class="feed" muted loop playsinline preload="none" poster="media/maitre.jpg" tabindex="-1" aria-hidden="true"><source src="media/maitre.mp4" type="video/mp4"></video><div class="art flat" role="img" aria-label="Maitre in use" data-light="media/maitre.jpg" data-dark="media/maitre.jpg" style="aspect-ratio:1120/700"></div></div>
+      <div class="copy">
+        <p class="cmd"><span class="a">~ $</span> ./maitre --watch-reviews</p>
+        <h3 class="sr">Maitre</h3><pre class="blk" data-blk="MAITRE" aria-hidden="true"></pre>
+        <div class="swap"><p class="job">Nobody wants to answer <b>every Google review.</b></p><div class="what"><p>Maitre drafts replies in the business's own voice, answers the easy ones, and holds anything risky for a person.</p><div class="btns"><a class="k go" href="https://github.com/Ennyw/maitre/releases/latest" target="_blank" rel="noopener">download for windows</a><a class="k" href="https://github.com/Ennyw/maitre" target="_blank" rel="noopener">source</a></div><p class="tip m" aria-hidden="true">tap the screen to develop it</p></div></div>
+      </div>
+    </div></div>
     <div class="box rv" data-title="maitre :: ai review replies">
       <div class="case">
         <div>
@@ -511,6 +540,44 @@ dialog{border-radius:16px;overflow:hidden}
         </div>
       </div>
     </div>
+  </section>
+
+  <section class="act" id="diskmind" data-term="dos">
+    <div class="stage " data-stage="floppy"><div class="pin">
+      <div class="anchor" data-blocks><video class="feed" muted loop playsinline preload="none" poster="media/diskmind.jpg" tabindex="-1" aria-hidden="true"><source src="media/diskmind.mp4" type="video/mp4"></video><div class="art flat" role="img" aria-label="DiskMind in use" data-light="media/diskmind.jpg" data-dark="media/diskmind.jpg" style="aspect-ratio:1120/700"></div></div>
+      <div class="copy">
+        <p class="cmd">C:\&gt; diskmind.exe</p>
+        <h3 class="sr">DiskMind</h3><pre class="blk" data-blk="DISKMIND" aria-hidden="true"></pre>
+        <div class="swap"><p class="job">Nobody remembers what they called <b>document (3).pdf.</b></p><div class="what"><p>Find any file by describing it, tidy folders by what's inside each file, and see what's filling your disk. The AI runs on your own PC, nothing is uploaded, and every tidy can be undone.</p><div class="btns"><a class="k go" href="https://github.com/Ennyw/diskmind/releases/latest" target="_blank" rel="noopener">download for windows</a><a class="k" href="https://github.com/Ennyw/diskmind" target="_blank" rel="noopener">source</a></div><p class="tip m" aria-hidden="true">tap the screen to develop it</p></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="act" id="gigsy" data-term="matrix">
+    <div class="stage " data-stage="lock"><div class="pin">
+      <div class="anchor" data-blocks><video class="feed" muted loop playsinline preload="none" poster="media/gigsy.jpg" tabindex="-1" aria-hidden="true"><source src="media/gigsy.mp4" type="video/mp4"></video><div class="art flat" role="img" aria-label="Gigsy in use" data-light="media/gigsy.jpg" data-dark="media/gigsy.jpg" style="aspect-ratio:1120/700"></div></div>
+      <div class="copy">
+        <p class="cmd"><span class="a">~ $</span> ./gigsy --escrow</p>
+        <h3 class="sr">Gigsy</h3><pre class="blk" data-blk="GIGSY" aria-hidden="true"></pre>
+        <div class="swap"><p class="job">Nobody wants to finish the work, <b>then chase the money.</b></p><div class="what"><p>An open-source bounty board for Cardano. Rewards are locked in an on-chain escrow script before the work starts, so the money is there when you finish.</p><div class="btns"><a class="k go" href="https://gigsy-demo.vercel.app" target="_blank" rel="noopener">open the demo</a><a class="k" href="https://github.com/Ennyw/Gigsy" target="_blank" rel="noopener">source</a></div><p class="tip m" aria-hidden="true">tap the screen to develop it</p></div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="act" id="compact" data-term="lab">
+    <div class="stage " data-stage="flask"><div class="pin">
+      <div class="anchor" data-blocks><pre class="feed readout">$ npx compact-lab-mcp check hello.compact
+Compiling hello.compact          ok
+Artifacts verified      4 circuits
+Cost gate: PASSED
+max-k 11, 3.0 KB
+READY</pre></div>
+      <div class="copy">
+        <p class="cmd"><span class="a">~ $</span> npx compact-lab-mcp</p>
+        <h3 class="sr">Compact Lab</h3><pre class="blk long" data-blk="COMPACT LAB" aria-hidden="true"></pre>
+        <div class="swap"><p class="job">Nobody wants to check <b>every contract by hand.</b></p><div class="what"><p>Gives AI coding agents real tools for Midnight's Compact language: compile, read the errors, measure circuit cost, and fail the build when a contract gets more expensive.</p><div class="btns"><a class="k go" href="https://www.npmjs.com/package/compact-lab-mcp" target="_blank" rel="noopener">on npm</a><a class="k" href="https://github.com/Ennyw/compact-lab-mcp" target="_blank" rel="noopener">source</a></div></div></div>
+      </div>
+    </div></div>
   </section>
 
   <!-- ABOUT -->
@@ -568,7 +635,7 @@ dialog{border-radius:16px;overflow:hidden}
   <section id="contact" class="contact">
     <p class="label rv"><span class="a">03</span> // contact</p>
     <h2 class="sr">Contact</h2>
-    <pre class="blk rv" data-blk="SAY HI" aria-hidden="true"></pre>
+    <div class="stage short" data-stage="hello"><div class="pin"><div class="anchor" data-blocks></div><div class="copy"><pre class="blk" data-blk="SAY HI" aria-hidden="true"></pre></div></div></div>
     <div class="box rv" data-title="./send-message --private">
       <p class="say">Have something in mind? Send a message straight to my inbox — no email address to copy and no GitHub account needed. I'm open to software roles, freelance work and collaborations, and happy to build in whatever stack the job needs.</p>
       <form class="form" id="contact-form" action="/api/contact" method="post" novalidate>
@@ -624,8 +691,9 @@ dialog{border-radius:16px;overflow:hidden}
   <canvas id="fire" aria-hidden="true"></canvas>
   <div class="wrap">
     <canvas class="scene mug" data-scene="mug" aria-hidden="true"></canvas>
-    <span>&copy; <span id="yr">2026</span> elliot &middot; hand-made in plain HTML, CSS and JS. no frameworks, no build step.</span>
-    <a class="k" href="classic.html" onclick="try{localStorage.setItem('mode','classic')}catch(e){}">prefer pixels? classic version</a>
+    <span>&copy; <span id="yr">2026</span> elliot &middot; every picture here is drawn live in characters.</span>
+    <a class="k" href="classic.html" onclick="try{localStorage.setItem('mode','classic')}catch(e){}">prefer pixels? normal version</a>
+    <a class="k" href="index.html?choose">choose again</a>
   </div>
 </footer>
 
@@ -806,6 +874,7 @@ function drawFigure(c,f,lx,ly,blink,near,t,bottom){
   else{c.strokeStyle=gr(52);c.lineWidth=b*0.07;c.beginPath();c.moveTo(mx-0.32*a,my-0.07*b);c.quadraticCurveTo(mx,my+0.13*b,mx+0.32*a,my-0.07*b);c.stroke()}
   c.restore();
 }
+window.__figure=drawFigure;
 var FR=' .,:;-=+*#%@█';
 /* image to characters: density from brightness, line characters along edges */
 function sampleFigure(lx,ly,blink,near,t){
@@ -938,13 +1007,14 @@ function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':
 /* ---------- screenshots rendered as ascii ---------- */
 var arts=[].slice.call(document.querySelectorAll('.art'));
 function loadArt(el){
-  var src=root.dataset.theme==='dark'?el.dataset.dark:el.dataset.light;
+  if(!el.offsetWidth)return;var src=termOf(el).dark?el.dataset.dark:el.dataset.light;
   if(!el._img){el._img=document.createElement('img');el._img.alt='';el._img.decoding='async';el.appendChild(el._img);
     el._cv=document.createElement('canvas');el._cv.setAttribute('aria-hidden','true');el.appendChild(el._cv);
     var sc=document.createElement('span');sc.className='scan';el.appendChild(sc)}
   if(el._src===src&&el._img.complete){renderArt(el);return}
   el._src=src;el._img.onload=function(){renderArt(el)};el._img.src=src;
 }
+function termOf(el){var t=el.closest('[data-term]');if(!t)return{C:C,dark:root.dataset.theme==='dark'};var s=getComputedStyle(t),o={};['bg','ink','ink2','muted','faint','accent'].forEach(function(k){o[k]=s.getPropertyValue('--'+k).trim()});return{C:o,dark:true}}
 function renderArt(el){
   var img=el._img,cv=el._cv;if(!img.naturalWidth)return;
   var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;
@@ -960,7 +1030,7 @@ function renderArt(el){
   sx.drawImage(img,0,0,sw,sh,0,0,cols,rows);
   var d;try{d=sx.getImageData(0,0,cols,rows).data}catch(e){el.classList.add('noart');return}
   el.classList.remove('noart');
-  var dark=root.dataset.theme==='dark',n=RAMP.length-1,ink=[],mut=[],acc=[],N=cols*rows;
+  var tm=termOf(el),C=tm.C,dark=tm.dark,n=RAMP.length-1,ink=[],mut=[],acc=[],N=cols*rows;
   // density per cell, auto-levelled, plus edges so cards and text read clearly
   var L=new Float32Array(N),hist=new Uint32Array(256);
   for(var q=0;q<N;q++){var l=(0.2126*d[q*4]+0.7152*d[q*4+1]+0.0722*d[q*4+2])/255;L[q]=dark?l:1-l;hist[Math.round(L[q]*255)]++}
@@ -1185,6 +1255,11 @@ var bootDone=new Promise(function(res){
   // the game: choose your visitor
   box.classList.add('gating');box.setAttribute('aria-hidden','false');box.setAttribute('role','dialog');box.setAttribute('aria-label','Choose a version of this site');
   pre.innerHTML='';
+  // the 3D character select; the text one below is what you get without WebGL or with reduced motion
+  var gl=null;try{gl=!reduce&&document.createElement('canvas').getContext('webgl2')}catch(e){}
+  if(gl){import('./normal/select.js').then(function(m){m.mount(box,{onPick:choose})}).catch(function(e){console.error(e);textGate()});return}
+  textGate();
+  function textGate(){
   var touch=matchMedia('(hover: none)').matches;
   var P=[
     {m:'nerd',tag:'P1',name:'THE NERD',art:['   _______  ','  /_______\\ ',' |[o]-[o]| ',' |   >   | ','  \\  ~  /  ','  /|===|\\  '],
@@ -1225,6 +1300,7 @@ var bootDone=new Promise(function(res){
     else if(e.key==='Enter'&&e.target.tagName!=='BUTTON')play(sel);
   };
   setTimeout(function(){if(!touch)cards[0].focus({preventScroll:true})},50);
+  }
 });
 
 
@@ -1290,6 +1366,7 @@ function layout(force){
   arts.forEach(function(el){el._img?renderArt(el):loadArt(el)});
   [].forEach.call(document.querySelectorAll('.box'),frameBox);
 }
+window.__layout=function(){layout(true);dispatchEvent(new Event('scroll'))};
 var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout(false)},120)});
 function start(){themeChanged();layout(true);onScrollFx();bootDone.then(typeIntro);requestAnimationFrame(loop);if(!reduce)requestAnimationFrame(fxLoop)}
 (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
@@ -1331,7 +1408,7 @@ var MONO=getComputedStyle(root).getPropertyValue('--mono').trim()||'monospace';
 var RAMP=' .,:;-=+*#%@',FR=' .,:;-=+*#%@';
 var mc=document.createElement('canvas').getContext('2d');
 function cwOf(px){mc.font=px+'px '+MONO;return mc.measureText('M').width}
-function col(){var s=getComputedStyle(root);return {ink:s.getPropertyValue('--ink').trim(),faint:s.getPropertyValue('--faint').trim(),muted:s.getPropertyValue('--muted').trim(),accent:s.getPropertyValue('--accent').trim()}}
+function col(el){var s=getComputedStyle(el||root);return {ink:s.getPropertyValue('--ink').trim(),faint:s.getPropertyValue('--faint').trim(),muted:s.getPropertyValue('--muted').trim(),accent:s.getPropertyValue('--accent').trim()}}
 function gr(v){v=Math.round(v);return 'rgb('+v+','+v+','+v+')'}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 
@@ -1448,7 +1525,7 @@ Scene.prototype.size=function(){
 };
 Scene.prototype.draw=function(now){
   if(!this.cols)return;
-  var t=(now-this.t0)/1000,cols=this.cols,rows=this.rows,P=this.px,A=this.A,D=this.D,R=this.R,dark=root.dataset.theme==='dark',C=col();
+  var t=(now-this.t0)/1000,cols=this.cols,rows=this.rows,P=this.px,A=this.A,D=this.D,R=this.R,term=this.cv.closest('[data-term]'),dark=!!term||root.dataset.theme==='dark',C=col(term);
   P.setTransform(1,0,0,1,0,0);P.clearRect(0,0,cols,rows);P.setTransform(1,0,0,this.k,0,0);
   this.S.k=this.k;var src=SCENES[this.name](P,cols,this.VH,t,this.S)||{};
   var id=P.getImageData(0,0,cols,rows).data,n=cols*rows;
@@ -1557,5 +1634,6 @@ new MutationObserver(function(){scenes.forEach(function(s){s.draw(performance.no
     b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'sound off':'sound on'});
 })();
 </script>
+<script type="module" src="normal/nerd.js"></script>
 </body>
 </html>
