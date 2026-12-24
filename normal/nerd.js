@@ -48,7 +48,7 @@ function build({ startWorld, LEN }) {
   const work = $('#work'); box.append(work); const kcAt = LEN.face + LEN.room * 1.62; work.style.top = `${kcAt * 100}svh`; work.style.height = `${(total - kcAt) * 100}svh`; work.style.scrollMarginTop = '0px';
   const about = $('#about'); about.before($('.stats')); $$('.stats').forEach((e) => e.classList.add('in'));
   window.__layout();
-  const api = startWorld($('canvas', box), { rooms, mono, figure: window.__figure, still }); world = { box, term: 'night' };
+  const api = startWorld($('canvas', box), { rooms, mono, still }); world = { box, term: 'night' };
   api.target = () => { const r = box.getBoundingClientRect(); return Math.max(0, Math.min(total, -r.top / Math.max(1, r.height - $('.wpin', box).clientHeight) * total)); };
   function words() {
     const s = api.target(); let on = s < LEN.face * .3 ? 0 : -1, term = 'night';
@@ -61,6 +61,6 @@ function build({ startWorld, LEN }) {
 if (root.classList.contains('gl')) {
   const go = () => import('./world.js').then(build).catch((e) => { console.error(e); root.classList.remove('gl'); window.__layout(); });
   const wait = () => root.classList.contains('booting');
-  const ready = () => (window.__figure ? go() : setTimeout(ready, 60));
+  const ready = () => go();
   if (!wait()) ready(); else { const o = new MutationObserver(() => { if (!wait()) { o.disconnect(); ready(); } }); o.observe(root, { attributes: true, attributeFilter: ['class'] }); }
 }

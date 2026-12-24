@@ -110,15 +110,17 @@ const rooms = {
 
 /* ---------- running it ---------- */
 export const LEN = { face: 1.4, room: 1.95, end: 1.2 };
-export function startWorld(canvas, { rooms: order, mono, figure, still }) {
+export function startWorld(canvas, { rooms: order, mono, still }) {
   const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' }); renderer.autoClear = false; renderer.setClearColor(0, 1);
   const ascii = glyphs(renderer, mono), scene = new Scene(), front = new Scene(), cam = new PerspectiveCamera(50, 1, .1, 90);
   const hemi = new HemisphereLight('#ffffff', '#443355', 1.15), key = new DirectionalLight('#fff', 2.3); key.position.set(-5, 9, 10); scene.add(hemi, key); scene.background = new Color(); scene.fog = new Fog('#000', 14, 62);
 
-  /* his portrait: the same drawing as before, on a sheet you fly through */
-  const face = new Group(); scene.add(face); const fc = document.createElement('canvas'); fc.width = 640; fc.height = 800; const fx = fc.getContext('2d'), ft = new CanvasTexture(fc); ft.colorSpace = SRGBColorSpace; ft.generateMipmaps = false; ft.minFilter = LinearFilter;
-  const FIG = { hx: 320, hy: 262, a: 118, b: 150 }, FW = 8, FH = 10, eye = [(FIG.hx + .38 * FIG.a) / 640 * FW - FW / 2, FH / 2 - (FIG.hy - .06 * FIG.b) / 800 * FH];
-  const sheet = add(face, new PlaneGeometry(FW, FH), new MeshBasicMaterial({ map: ft, transparent: true, alphaTest: .25, color: '#fff1e6' }), [0, 1.2, 0]);
+  /* his portrait: the visitor from the character select, in relief, and you fly in through his glasses */
+  const face = new Group(); scene.add(face); const FW = 8, FH = 10, eye = [.626, 1.237], photos = new URL('../photos/', import.meta.url).href, ft = new TextureLoader().load(photos + 'man-cut.webp'); ft.colorSpace = SRGBColorSpace;
+  const sheet = add(face, new PlaneGeometry(FW, FH, 76, 95), new MeshBasicMaterial({ map: ft, transparent: true, alphaTest: .4 }), [0, 1.2, 0]);
+  { const i = new Image(); i.src = photos + 'man-depth.png'; i.decode().then(() => { // push the photograph into relief, so he turns with you
+    const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0); const px = x.getImageData(0, 0, c.width, c.height).data, p = sheet.geometry.attributes.position, uv = sheet.geometry.attributes.uv;
+    for (let k = 0; k < p.count; k++) { const X = (.125 + uv.getX(k) * .76) * (c.width - 1) | 0, Y = (.05 + (1 - uv.getY(k)) * .95) * (c.height - 1) | 0, g = (px[(Y * c.width + X) * 4] / 255 - .5) * 1.5; p.setZ(k, -clamp((1.5 / (1 - g) - 1.5) * 18, -1.1, 1.9)); } p.needsUpdate = true; }).catch(() => {}); }
   const vx = letters('ELLIOT', 4), lm = many(face, new BoxGeometry(.96, .96, .96), M('#ffffff', { roughness: .45 }), vx.map(([x, y, z]) => [[x, y, z]]), ['#fff']), lo = new Object3D(); vx.forEach(([, , z], i) => lm.setColorAt(i, new Color(z > 1 ? '#fff4ec' : '#ff6a3c')));
   const stars = Array.from({ length: 700 }, () => [(rnd() - .5) * 60, (rnd() - .5) * 60, rnd() * 60 - 45, rnd()]), dust = many(scene, new BoxGeometry(.12, .12, .12), M('#ffffff', { emissive: '#ffffff', emissiveIntensity: .35 }), stars.map((s) => [[s[0], s[1], s[2]]]));
 
@@ -165,7 +167,7 @@ export function startWorld(canvas, { rooms: order, mono, figure, still }) {
     face.visible = s < LEN.face; end.visible = s >= starts; dust.visible = !r || r.name === 'tunnel'; let glitch = 0, shade = 0;
     if (face.visible) {
       r_ = -1; const d = ss(.35, 1, s / LEN.face), e = d * d * d, z0 = wide ? 13.5 : Math.max(10.6, 3.5 / (tan * cam.aspect)), ex = eye[0] + ptr.sx * .1, ey = eye[1] + 1.2 - ptr.sy * .05;
-      fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, 640, 800); figure(fx, FIG, ptr.sx, ptr.sy, d < .1 && time % 4.3 < .14, d > .02 && d < .5, time, 800); fx.globalCompositeOperation = 'source-atop'; fx.globalAlpha = .22; fx.fillStyle = '#ffd9b8'; fx.fillRect(0, 0, 640, 800); fx.globalAlpha = 1; fx.globalCompositeOperation = 'source-over'; ft.needsUpdate = true;
+      const turn = 1 - ss(0, .3, d); sheet.rotation.set(ptr.sy * .07 * turn, ptr.sx * .3 * turn, 0);
       look(mix(ptr.sx * .9, ex, ss(0, .5, d)), mix(1 - ptr.sy * .4, ey, ss(0, .5, d)), mix(z0, .03, 1 - Math.pow(1 - d, 2.6)), mix(0, ex, ss(0, .4, d)), mix(1, ey, ss(0, .4, d)), -4 * (1 - d) - .5, wide ? 0 : 1 - ss(.1, .6, d)); r_ = 0;
       const ls = wide ? .19 : Math.min(.19, z0 * tan * cam.aspect * 2 * .8 / 57), fly = ss(.02, .55, d); for (let i = 0; i < vx.length; i++) { const [x, y, z] = vx[i], b = Math.max(0, 1 - Math.max(0, time * 1.1 - (x + 30) * .012 - y * .02)); lo.position.set(x * ls * (1 + fly * 2.6), (y - 6) * ls - 2.45 - fly * 3 + b * b * 9, z * ls + 1.4 + fly * (i % 7)); lo.rotation.set(b * 4 + fly * (i % 5), fly * (i % 3) * 2, 0); lo.scale.setScalar(ls); lo.updateMatrix(); lm.setMatrixAt(i, lo.matrix); } lm.instanceMatrix.needsUpdate = true; if (lm.instanceColor) lm.instanceColor.needsUpdate = true;
       env('#15110f', '#fff4ec', '#ff8a5c', '#fff0e6'); hemi.intensity = 1.3; glitch = ss(.9, 1, d); shade = 0;
