@@ -13,7 +13,7 @@ addEventListener('scroll', tint, { passive: true }); addEventListener('resize', 
 
 function terminal(mono) { // Compact Lab is a command line, so its screen is drawn rather than filmed
   const c = document.createElement('canvas'); c.width = 1120; c.height = 700; const g = c.getContext('2d'), cmd = 'npx compact-lab-mcp check hello.compact'; let at = -1;
-  const out = [[1.8, 'Compiling hello.compact', 'ok', '#fff'], [2.5, 'Artifacts verified', '4 circuits', '#fff'], [3.2, 'Cost gate: PASSED', 'max-k 11, 3.0 KB', '#c4f53d']];
+  const out = [[1.8, 'Compiling hello.compact', 'ok', '#fff'], [2.5, 'Artifacts verified', '1 circuit', '#fff'], [3.2, 'storeMessage', 'k=6, 36 rows', '#c4f53d']];
   return { canvas: c, draw(time) {
     const t = time % 8; if (Math.abs(t - at) < .05) return; at = t;
     g.fillStyle = '#0a0420'; g.fillRect(0, 0, 1120, 700); g.textBaseline = 'top'; g.font = `600 36px ${mono}`;
