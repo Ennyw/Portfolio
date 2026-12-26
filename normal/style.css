@@ -14,6 +14,8 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balan
 #nav nav{display:flex;gap:clamp(1.1rem,2.6vw,2.2rem);font-size:.98rem}
 #nav nav a:hover,.go a:hover{text-decoration-thickness:2px}
 
+.skip{position:fixed;left:1rem;top:-5rem;z-index:9;padding:.7rem 1.2rem;border-radius:99px;background:#121715;color:#eceeeb;opacity:0;pointer-events:none}.skip:focus{top:1rem;opacity:1;pointer-events:auto}
+
 /* the photographs */
 #walk{position:relative;background:#1c2621}
 .mark{position:absolute;left:0;width:1px;pointer-events:none}.mark{scroll-margin-top:-5rem}
@@ -43,7 +45,7 @@ html:not(.three) .page{position:relative;opacity:1;visibility:visible;min-height
 .close>h2,.write h2{font-size:clamp(2.7rem,6.4vw,7rem);max-width:13ch}
 .lead{font-size:clamp(1.2rem,1.7vw,1.6rem);line-height:1.4;max-width:42ch}
 .points{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem clamp(1.5rem,4vw,4.5rem)}
-.points h3{font-size:1.45rem;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin-bottom:.7rem}.points p{max-width:44ch}
+.points.two{grid-template-columns:repeat(2,1fr)}.points h3{font-size:1.45rem;line-height:1.15;font-weight:600;letter-spacing:-.02em;margin-bottom:.7rem}.points p{max-width:44ch}
 .btn{display:inline-flex;align-items:center;min-height:3rem;padding:.6rem 1.4rem;border:1px solid var(--ink);border-radius:99px;background:var(--ink);color:var(--on);font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
 .btn.line{background:transparent;color:var(--ink)}
 @media(hover:hover){.btn:hover{background:transparent;color:var(--ink)}.btn.line:hover{background:var(--ink);color:var(--on)}}
@@ -62,6 +64,7 @@ html:not(.three) .page{position:relative;opacity:1;visibility:visible;min-height
 .letter.reply.out{background:#d8e6db}.letter.hold.out{background:#e3b04b;transform:translateX(min(6vw,calc(100% - 48rem + 6vw))) rotate(.8deg)}
 .shots{display:flex;gap:clamp(1rem,2vw,2rem);overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding:0 var(--pad) .5rem;scroll-padding:var(--pad);scrollbar-width:none}.shots::-webkit-scrollbar{display:none}
 .shots figure{flex:0 0 min(80vw,48rem);scroll-snap-align:start}.shots img{display:block;width:100%;height:auto;aspect-ratio:14/9.2;object-fit:cover;object-position:top;border-radius:.4rem}.shots figcaption{margin-top:.8rem;max-width:46ch}
+.also{display:grid;grid-template-columns:1fr 1fr;gap:3rem clamp(1.5rem,4vw,4.5rem)}.also img{display:block;width:100%;height:auto;border-radius:.4rem}.also h3{font-size:1.45rem;font-weight:600;letter-spacing:-.02em;margin:1.2rem 0 .6rem}.also p{max-width:52ch}.also .go{margin-top:.6rem}
 .under{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}.stack{max-width:62ch}
 .tools{display:grid;gap:2.4rem}.tools>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:.4rem 2rem}.tools h3{font-size:1.1rem;font-weight:600;letter-spacing:-.01em;line-height:1.5}.tools .big{font-size:clamp(1.4rem,2.8vw,2.8rem);letter-spacing:-.035em;line-height:1.15}.tools p:last-child{grid-column:2}
 .results h3{font-size:clamp(1.9rem,4vw,4rem);margin-bottom:1.6rem}
@@ -78,7 +81,7 @@ dialog{border:0;padding:0;background:transparent;margin:auto;width:min(94vw,1200
   #nav .wide{display:none}
   .page h1,.page h2{top:max(5.2rem,11svh);font-size:clamp(2.5rem,11.6vw,4rem)}
   .cap{grid-template-columns:1fr;gap:.6rem;padding-top:5rem;padding-bottom:max(1.4rem,env(safe-area-inset-bottom));font-size:1rem;line-height:1.45}
-  .nums{grid-template-columns:1fr 1fr}.points{grid-template-columns:1fr}.tools>div{grid-template-columns:1fr}.tools p:last-child{grid-column:1}
+  .nums{grid-template-columns:1fr 1fr}.points,.points.two,.also{grid-template-columns:1fr}.tools>div{grid-template-columns:1fr}.tools p:last-child{grid-column:1}
   .res{grid-template-columns:1fr auto}.res p{grid-column:1/-1;grid-row:2}form{grid-template-columns:1fr}
   .day{aspect-ratio:.5}.day i{display:none}.toy{margin-inline:calc(var(--pad)*-.5)}.letter.hold.out{transform:translateX(.5rem) rotate(.6deg)}
 }

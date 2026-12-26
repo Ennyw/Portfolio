@@ -6,16 +6,27 @@
 <title>Elliot · Software developer</title>
 <meta name="description" content="Elliot, a self-taught software developer who likes seeing ideas all the way through: offline-first web apps, desktop apps that update themselves, and AI tools that know when to ask a person.">
 <meta name="theme-color" content="#1c2621">
+<link rel="canonical" href="https://ennyw.vercel.app/classic.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elliot">
+<meta property="og:url" content="https://ennyw.vercel.app/classic.html">
 <meta property="og:title" content="Elliot · Software developer">
 <meta property="og:description" content="Self-taught software developer. I like seeing ideas all the way through, from the first sketch to something people can use.">
-<meta property="og:image" content="https://ennyw.vercel.app/media/film-poster.jpg">
-<link rel="icon" href="img/me.png">
+<meta property="og:image" content="https://ennyw.vercel.app/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Elliot in metal letters: a photograph on one side, drawn in characters on the other">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Elliot","jobTitle":"Software developer","url":"https://ennyw.vercel.app/","sameAs":["https://github.com/Ennyw"]}</script>
 <link rel="preload" href="normal/fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="normal/style.css">
 <script>/* the moving version needs WebGL; everyone else gets the same photographs, still */
 (function(d){try{var c=document.createElement('canvas');if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&(c.getContext('webgl2')))d.className='three'}catch(e){}})(document.documentElement)</script>
 </head>
 <body>
+<a class="skip" href="#about">Skip to the text</a>
 <header id="nav"><a class="me" href="#top">Elliot</a><nav aria-label="Sections"><a href="#kc">Work</a><a class="wide" href="#about">About</a><a href="#contact">Contact</a><a href="index.html?nerd" aria-label="The ASCII version">ASCII</a></nav></header>
 <main id="top">
 <section id="walk" aria-label="Selected work"><i class="mark" id="kc"></i>
@@ -43,7 +54,7 @@
     <article class="page" data-set="gigsy">
       <img class="still" src="photos/gigsy.webp" alt="" loading="lazy" width="1300" height="1300">
       <h2>Paid for before you start</h2>
-      <div class="cap"><p><b>Gigsy.</b> An open-source bounty board for Cardano. Rewards are locked on-chain before the work begins, so the money is there when you finish.</p><p class="go"><a href="https://gigsy-demo.vercel.app" target="_blank" rel="noopener">Open the demo</a><a href="https://github.com/Ennyw/Gigsy" target="_blank" rel="noopener">Code</a></p></div><video muted loop playsinline preload="none" poster="media/gigsy.jpg" aria-label="Gigsy in use: the bounty board, then a bounty's details"><source src="media/gigsy.mp4" type="video/mp4"></video>
+      <div class="cap"><p><b>Gigsy.</b> An open-source bounty board for Cardano. The reward can be locked in an on-chain escrow before the work begins, so the money is there when you finish. A working prototype on Cardano's test network.</p><p class="go"><a href="https://gigsy-demo.vercel.app" target="_blank" rel="noopener">Open the demo</a><a href="https://github.com/Ennyw/Gigsy" target="_blank" rel="noopener">Code</a></p></div><video muted loop playsinline preload="none" poster="media/gigsy.jpg" aria-label="Gigsy in use: the bounty board, then a bounty's details"><source src="media/gigsy.mp4" type="video/mp4"></video>
     </article>
     <article class="page" data-set="lab">
       <img class="still" src="photos/lab.webp" alt="" loading="lazy" width="1300" height="1300">
@@ -58,12 +69,12 @@
   </div>
 </section>
 <section class="wrap nums" aria-label="In numbers">
-    <p><b>2</b>Windows apps shipped that install without admin rights and update themselves</p>
-    <p><b>20</b>real-browser tests run on every push to KC</p>
+    <p><b>3</b>Windows apps shipped, all installing without admin rights</p>
+    <p><b>30+</b>real-browser tests run on every push to KC</p>
     <p><b>&lt;20ms</b>to open any KC screen with a year of records (22,000+)</p>
     <p><b>65</b>labelled reviews in Maitre's safety eval, run against the live checks</p>
   </section>
-<section class="wrap close" id="kc-close"><h2>KC, up close</h2><div class="points"><div><h3>Records you can prove</h3><p>Every record is hash-chained to the one before it, so an edit or deletion made outside the app shows up on the Records page. Mistakes are voided with a reason, never deleted.</p></div><div><h3>Updates itself, safely</h3><p>The Windows app checks GitHub releases, downloads in the background, verifies the SHA-256 digest and installs when KC closes. A CI workflow builds the installer from a version tag.</p></div><div><h3>Fast for years</h3><p>Moved storage from localStorage to IndexedDB. With a year of a busy kitchen's records, every screen opens in under 20 ms and a reading saves in about 3 ms.</p></div></div><div class="toy" id="chain">
+<section class="wrap close" id="kc-close"><h2>KC, up close</h2><div class="points"><div><h3>Records you can prove</h3><p>Every record is hash-chained to the one before it, so an edit or deletion made outside the app shows up on the Records page. Mistakes are voided with a reason, never deleted.</p></div><div><h3>Updates itself, safely</h3><p>The Windows app checks GitHub releases, downloads in the background, verifies the SHA-256 digest and installs when KC closes. A CI workflow builds the installer from a version tag.</p></div><div><h3>Fast for years</h3><p>Moved storage from localStorage to IndexedDB. With a year of a busy kitchen's records, every screen opens in under 20 ms and a reading saves in about 3 ms.</p></div><div><h3>Made for the whole team</h3><p>Staff can work in Polish, Romanian, Portuguese or Spanish while records stay in English. It installs on phones and tablets too.</p></div><div><h3>A photo when it goes wrong</h3><p>A warm fridge or a bad delivery can carry a photo, sealed with the record and printed in the inspector pack.</p></div></div><div class="toy" id="chain">
       <h3>Try to quietly change last week</h3>
       <p>Tap any day and drop its temperature, the way someone might before an inspection. Every record carries a fingerprint of the one before.</p>
       <div class="days" id="days"></div>
@@ -71,14 +82,15 @@
       <small>Sample data. The fingerprint here is a short demo hash, not KC's real SHA-256.</small>
     </div>
     <div class="shots" tabindex="0" role="group" aria-label="Screenshots"><figure><img src="img/kc-today.webp" alt="KC's Today screen" loading="lazy" width="1400" height="933"><figcaption><b>07:30, open up.</b> The next job, in kitchen order, for whoever picks up the tablet.</figcaption></figure><figure><img src="img/kc-records.webp" alt="KC's sealed records" loading="lazy" width="1400" height="897"><figcaption><b>14:00, inspector at the door.</b> Every record signed, timed and sealed. One tap builds the pack.</figcaption></figure><figure><img src="img/kc-allergens.webp" alt="KC's allergen finder" loading="lazy" width="1400" height="897"><figcaption><b>19:30, busy service.</b> “Can I eat this?” The 14 allergens for every dish, answered in a tap.</figcaption></figure></div><div class="under"><p class="stack"><b>Built with</b> JavaScript, IndexedDB, service worker, Web Bluetooth, Python, pywebview, PyInstaller, Inno Setup, GitHub Actions</p><button class="btn" type="button" data-video="https://ennyw.github.io/kc-kitchen-check/docs/kc-tour.mp4" data-label="KC tour video">Watch the 1-minute tour</button></div></section>
-<section class="wrap close" id="maitre-close"><h2>Maitre, up close</h2><div class="points"><div><h3>Triage in code, not the model</h3><p>Low ratings, illness, allergies, legal threats, refunds, other languages and prompt-injection attempts always go to a person, whatever the AI says.</p></div><div><h3>Measured, not assumed</h3><p>An eval runs 65 labelled reviews through the live checks and reports any that needed a person but would have been sent. Shadow check compares drafts with what the team really wrote before going live.</p></div><div><h3>Built to run unattended</h3><p>A quiet tray app with alerts by email, Telegram or Slack, repeat alerts for urgent reviews, quiet hours, a daily cap, a pause switch and a dead-man's switch.</p></div></div><div class="toy" id="post">
+<section class="wrap close" id="maitre-close"><h2>Maitre, up close</h2><div class="points two"><div><h3>Triage in code, not the model</h3><p>Low ratings, illness, allergies, legal threats and refunds always go to a person, whatever the AI says. The AI can hold back more reviews, never fewer.</p></div><div><h3>Measured, not assumed</h3><p>An eval runs 65 labelled reviews through the live checks and reports any that needed a person but would have been sent. Shadow check compares drafts with what the team really wrote before going live.</p></div><div><h3>Nothing sent without a yes</h3><p>A person approves every reply until you decide otherwise. It's an early release: posting straight to Google hasn't been tried on a live listing yet, so today you paste reviews in and copy replies out.</p></div><div><h3>Keeps watch for you</h3><p>A quiet tray app with alerts by email, Telegram or Slack, repeat alerts for urgent reviews, quiet hours, a daily cap, a pause switch and a dead-man's switch.</p></div></div><div class="toy" id="post">
       <h3>Hand Maitre the post</h3>
-      <p>Five reviews have come in. See which get a drafted reply and which are kept for a person. Plain code decides, not the AI's mood.</p>
+      <p>Five reviews have come in. See which get a drafted reply and which are kept for a person. Plain rules come first, and the AI can only add to the pile for a person.</p>
       <div class="letters" id="letters"></div>
       <div class="toyfoot"><p id="tally" aria-live="polite">5 waiting</p><button class="btn" id="sort" type="button">Ring the bell</button></div>
       <small>Made-up reviews. Replies are examples of the kind Maitre drafts.</small>
     </div>
     <div class="shots" tabindex="0" role="group" aria-label="Screenshots"><figure><img src="img/maitre-insights.webp" alt="Maitre insights: reviews per week and rating trend" loading="lazy" width="1360" height="1000"><figcaption><b>Insights.</b> Trends and rising complaints.</figcaption></figure><figure><img src="img/maitre-regulars.webp" alt="Maitre regulars page" loading="lazy" width="1360" height="900"><figcaption><b>Regulars.</b> Who keeps coming back.</figcaption></figure><figure><img src="img/maitre-dashboard-dark.webp" alt="Maitre in dark mode" loading="lazy" width="1360" height="1000"><figcaption><b>Light and dark.</b> In the brand's own colours.</figcaption></figure></div><div class="under"><p class="stack"><b>Built with</b> Python, Flask, LLM APIs, OAuth, Windows tray app, pytest</p><button class="btn" type="button" data-video="media/film.mp4" data-label="The film">Watch the film (43 seconds)</button></div></section>
+<section class="wrap close" id="more"><h2>Two for the fun of it</h2><div class="also"><article><img src="img/1in100.webp" alt="1 in 100's front page: a spinning planet beside the start of a quiz night" loading="lazy" width="1120" height="630"><h3>1 in 100</h3><p>A quiz where every question is harder than the last. Play the world online, or put it on the TV and let the family answer on their phones.</p><p class="go"><a href="https://1in100.vercel.app" target="_blank" rel="noopener">Play it</a><a href="https://github.com/Ennyw/1-in-100" target="_blank" rel="noopener">Code</a></p></article><article><img src="img/lovelacelm.webp" alt="LovelaceLM title card: 1.6 million weights, every word proven on Cardano Preprod" loading="lazy" width="1120" height="630"><h3>LovelaceLM</h3><p>A small language model that proves its work. Every word it writes comes with a proof that Cardano's test network checks before the story goes on. An experiment, not audited.</p><p class="go"><a href="https://github.com/Ennyw/lovelacelm" target="_blank" rel="noopener">See how it works</a></p></article></div></section>
 <section class="wrap close" id="about"><h2>Finished, tested, safe to trust</h2><p class="lead">I'm self-taught, so I learned by shipping. That taught me the parts tutorials skip: packaging, updates, data that has to last, and what happens when things go wrong.</p><div class="points"><div><h3>Finish the whole thing</h3><p>Installers, auto-updates, docs and a demo anyone can open, not just the code. If people can't install it, it isn't done.</p></div><div><h3>Test what users touch</h3><p>Real-browser tests in CI on every push: storage across restarts, tampering, every page and a year of data, not only unit tests.</p></div><div><h3>Keep people in charge</h3><p>Local-first where it fits, no secrets in code, and nothing risky done without a person's say-so, especially where AI is involved.</p></div></div><div class="tools">
       <div><h3>Front end</h3><p class="big">TypeScript, JavaScript, React, Vite, Tailwind, HTML &amp; CSS</p><p>Responsive, accessible interfaces. PWAs that work offline.</p></div>
       <div><h3>Back end and desktop</h3><p class="big">Python, Flask, Node.js, IndexedDB, LLM APIs</p><p>Local web servers wrapped as desktop apps, OAuth, background jobs and alerts.</p></div>

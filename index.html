@@ -6,10 +6,20 @@
 <title>elliot :: software developer</title>
 <meta name="description" content="Elliot, a self-taught software developer who likes seeing ideas all the way through: offline-first web apps, desktop apps that update themselves, and AI tools that know when to ask a person.">
 <meta name="theme-color" content="#f6f5f1">
+<link rel="canonical" href="https://ennyw.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elliot">
+<meta property="og:url" content="https://ennyw.vercel.app/">
 <meta property="og:title" content="elliot :: software developer">
-<meta property="og:description" content="Self-taught software developer. I like seeing ideas all the way through — from the first sketch to something people can use.">
-<meta property="og:image" content="https://ennyw.vercel.app/media/film-poster.jpg">
-<link rel="icon" href="img/me.png">
+<meta property="og:description" content="Self-taught software developer. I like seeing ideas all the way through, from the first sketch to something people can use.">
+<meta property="og:image" content="https://ennyw.vercel.app/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Elliot in metal letters: a photograph on one side, drawn in characters on the other">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon-64.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Elliot","jobTitle":"Software developer","url":"https://ennyw.vercel.app/","sameAs":["https://github.com/Ennyw"]}</script>
 <script>
 (function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}})();
 try{if(/[?&]choose/.test(location.search)){localStorage.removeItem('mode');sessionStorage.removeItem('booted');history.replaceState(null,'',location.pathname)}else if(/[?&]nerd/.test(location.search))localStorage.setItem('mode','nerd');else if(localStorage.getItem('mode')==='classic')location.replace('classic.html')}catch(e){}
@@ -55,7 +65,7 @@ img{display:block;max-width:100%}
 .nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .nav .wrap{display:flex;align-items:center;gap:2ch;height:calc(var(--lh)*2.5)}
 .logo{display:flex;align-items:center;gap:1ch;font-weight:700}
-.logo .e{background:var(--accent);color:#fff;padding:0 .5ch;letter-spacing:-.06em}
+.logo .e{background:var(--accent);color:var(--on-accent);padding:0 .5ch;letter-spacing:-.06em}
 .logo .cur{display:inline-block;width:.6em;height:1.05em;background:var(--ink);vertical-align:-.15em;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .nav nav{margin-left:auto;display:flex;gap:1ch}
@@ -136,10 +146,17 @@ section{padding-top:calc(var(--lh)*5)}
 .side .more{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--cw)*2);margin-top:var(--lh)}
 .side .more .art-cap{font-size:12px}
 
+/* also built */
+.also{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--lh)*2) calc(var(--cw)*5)}
+.also h3{font-size:clamp(18px,2vw,24px);margin:var(--lh) 0 calc(var(--lh)*.5)}
+.also p{color:var(--ink2);max-width:62ch;margin-bottom:var(--lh)}
+@media (max-width:700px){.also{grid-template-columns:minmax(0,1fr)}}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:50;padding:.6rem 1rem;background:var(--ink);color:var(--bg);opacity:0;pointer-events:none}.skip:focus{top:1rem;opacity:1;pointer-events:auto}
+
 /* man page */
 .man{margin-top:calc(var(--lh)*2)}
 .man .hd{display:flex;justify-content:space-between;color:var(--muted);flex-wrap:wrap;gap:2ch}
-.man h4{font-weight:700;margin-top:var(--lh);color:var(--ink)}
+.man h3{font-weight:700;margin-top:var(--lh);color:var(--ink)}
 .man dl{margin-left:7ch}
 .man dt{font-weight:700;color:var(--accent);margin-top:calc(var(--lh)*.5)}
 .man dd{margin-left:7ch;color:var(--ink2);max-width:66ch}
@@ -380,17 +397,18 @@ dialog{border-radius:16px;overflow:hidden}
 @media (max-width:640px){.reel-bar .reel-t{display:none}.reel-win{border-radius:14px}}
 </style>
 <link rel="stylesheet" href="normal/nerd.css">
-<link rel="modulepreload" href="normal/three.js">
-<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.createElement('canvas').getContext('webgl2'))document.documentElement.classList.add('gl')}catch(e){}</script>
+<script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.createElement('canvas').getContext('webgl2')){document.documentElement.classList.add('gl');var l=document.createElement('link');l.rel='modulepreload';l.href='normal/three.js';document.head.append(l)}}catch(e){}</script>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#about">skip to the text</a>
 <div id="boot" aria-hidden="true"><pre id="bootTxt"></pre></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Elliot, back to top"><span class="e">{e}</span><span>elliot</span><span class="cur" aria-hidden="true"></span></a>
+    <a class="logo" href="#top" ><span class="e" aria-hidden="true">{e}</span><span>elliot<span class="sr">, back to top</span></span><span class="cur" aria-hidden="true"></span></a>
     <nav aria-label="Sections">
       <a class="k hide-sm" href="#work">work</a>
       <a class="k hide-sm" href="#about">about</a>
@@ -427,8 +445,8 @@ dialog{border-radius:16px;overflow:hidden}
     <p class="scrollme" aria-hidden="true">scroll<b>&darr;</b></p>
 
     <ul class="stats rv" aria-label="In numbers">
-      <li><span class="lbl">windows apps shipped that update themselves</span><span class="dots" aria-hidden="true"></span><b>2</b></li>
-      <li><span class="lbl">real-browser tests on every push to KC</span><span class="dots" aria-hidden="true"></span><b>20</b></li>
+      <li><span class="lbl">windows apps shipped, no admin rights needed</span><span class="dots" aria-hidden="true"></span><b>3</b></li>
+      <li><span class="lbl">real-browser tests on every push to KC</span><span class="dots" aria-hidden="true"></span><b>30+</b></li>
       <li><span class="lbl">records in KC's year-long load test</span><span class="dots" aria-hidden="true"></span><b>22,000+</b></li>
       <li><span class="lbl">ms to open any KC screen at that size</span><span class="dots" aria-hidden="true"></span><b>&lt;20</b></li>
       <li><span class="lbl">labelled reviews in Maitre's safety eval</span><span class="dots" aria-hidden="true"></span><b>65</b></li>
@@ -440,7 +458,7 @@ dialog{border-radius:16px;overflow:hidden}
       <div class="anchor" data-blocks><video class="feed" muted loop playsinline preload="none" poster="media/film-loop-poster.jpg" tabindex="-1" aria-hidden="true"><source src="media/film-loop.mp4" type="video/mp4"></video><div class="art flat" role="img" aria-label="The cover film: a to-do list of boring jobs, each one ticked off by a project" data-light="media/film-loop-poster.jpg" data-dark="media/film-loop-poster.jpg" style="aspect-ratio:1120/700"></div></div>
       <div class="copy">
         <p class="cmd"><span class="a">~ $</span> ./elliot --build</p>
-        <h3 class="sr">Elliot builds it all</h3><pre class="blk" data-blk="BUILDS IT ALL" aria-hidden="true"></pre>
+        <h2 class="sr">Elliot builds it all</h2><pre class="blk" data-blk="BUILDS IT ALL" aria-hidden="true"></pre>
         <div class="swap"><p class="job">Nobody wants to do the boring jobs. <b>So I build things that do them.</b></p><div class="what"><p>Five boring jobs, five projects that do them. Real recordings of the real apps, made-up data, played back in characters.</p><div class="btns"><button class="k go" type="button" data-video="media/film.mp4">&#9654; play the film (43 s)</button></div><p class="tip m" aria-hidden="true">tap the screen to develop it</p></div></div>
       </div>
     </div></div>
@@ -451,7 +469,7 @@ dialog{border-radius:16px;overflow:hidden}
     <p class="label rv"><span class="a">01</span> // selected work</p>
     <h2 class="sr">Work</h2>
     <pre class="blk rv" data-blk="WORK" aria-hidden="true"></pre>
-    <p class="intro rv">Two products, built end to end. Each started as a real problem someone described to me; I designed, built, tested and shipped both, from the interface down to the installer. Then three more, from your disk to the blockchain. Everything you see is drawn in characters: <span class="a">tap a shape to knock it over, tap a screen to develop it.</span></p>
+    <p class="intro rv">Two products, built end to end. Each started as a real problem someone described to me; I designed, built, tested and shipped both, from the interface down to the installer. Then more, from your disk to the blockchain. Everything you see is drawn in characters: <span class="a">tap a shape to knock it over, tap a screen to develop it.</span></p>
 
   </section>
 
@@ -474,8 +492,10 @@ dialog{border-radius:16px;overflow:hidden}
             <li><b>records you can prove</b>: each one hash-chained to the last, so an edit outside the app shows up</li>
             <li><b>updates itself</b>: checks GitHub releases, verifies the SHA-256, installs on close</li>
             <li><b>fast for years</b>: IndexedDB, every screen under 20 ms with 22,000+ records</li>
-            <li><b>works offline</b>: PWA with a service worker, plus Bluetooth thermometers</li>
-            <li><b>tested</b>: 20 real-browser tests in CI on every push</li>
+            <li><b>works offline</b>: installs on phones and tablets, plus Bluetooth thermometers</li>
+            <li><b>speaks the kitchen's languages</b>: Polish, Romanian, Portuguese and Spanish; records stay in English</li>
+            <li><b>photo evidence</b>: sealed with the record and printed in the inspector pack</li>
+            <li><b>tested</b>: 30+ real-browser tests in CI on every push</li>
           </ul>
           <p class="stack">stack: <span>JavaScript</span><span>IndexedDB</span><span>Web Bluetooth</span><span>Python</span><span>pywebview</span><span>PyInstaller</span><span>Inno Setup</span><span>GitHub Actions</span></p>
           <div class="btns">
@@ -506,19 +526,19 @@ dialog{border-radius:16px;overflow:hidden}
       <div class="copy">
         <p class="cmd"><span class="a">~ $</span> ./maitre --watch-reviews</p>
         <h3 class="sr">Maitre</h3><pre class="blk" data-blk="MAITRE" aria-hidden="true"></pre>
-        <div class="swap"><p class="job">Nobody wants to answer <b>every Google review.</b></p><div class="what"><p>Maitre drafts replies in the business's own voice, answers the easy ones, and holds anything risky for a person.</p><div class="btns"><a class="k go" href="https://github.com/Ennyw/maitre/releases/latest" target="_blank" rel="noopener">download for windows</a><a class="k" href="https://github.com/Ennyw/maitre" target="_blank" rel="noopener">source</a></div><p class="tip m" aria-hidden="true">tap the screen to develop it</p></div></div>
+        <div class="swap"><p class="job">Nobody wants to answer <b>every Google review.</b></p><div class="what"><p>Maitre drafts replies in the business's own voice and holds anything risky for a person. Nothing is sent without a yes until you decide otherwise.</p><div class="btns"><a class="k go" href="https://github.com/Ennyw/maitre/releases/latest" target="_blank" rel="noopener">download for windows</a><a class="k" href="https://github.com/Ennyw/maitre" target="_blank" rel="noopener">source</a></div><p class="tip m" aria-hidden="true">tap the screen to develop it</p></div></div>
       </div>
     </div></div>
     <div class="box rv" data-title="maitre :: ai review replies">
       <div class="case">
         <div>
           <h3>Maitre<span class="m">AI desktop app</span></h3>
-          <p class="lead">Answering reviews is slow, repetitive work, and a bad automated reply to a complaint does real damage. Maitre drafts replies in the business's own voice, answers the easy ones, and holds anything risky for a person. It works with whichever AI you choose, from Gemini or Claude to a model on your own PC.</p>
+          <p class="lead">Answering reviews is slow, repetitive work, and a bad automated reply to a complaint does real damage. Maitre drafts replies in the business's own voice and holds anything risky for a person. It's an early release: posting straight to Google hasn't been tried on a live listing yet, so today you paste reviews in and copy replies out. It works with whichever AI you choose, from Gemini or Claude to a model on your own PC.</p>
           <ul class="tree">
             <li class="root">maitre/</li>
-            <li><b>triage in code, not the model</b>: illness, allergies, legal threats, refunds and prompt injection always go to a person</li>
+            <li><b>triage in code, not the model</b>: low ratings, illness, allergies, legal threats and refunds always go to a person</li>
             <li><b>measured</b>: an eval of 65 labelled reviews; shadow mode compares drafts with what the team really wrote</li>
-            <li><b>runs unattended</b>: tray app, alerts by email, Telegram or Slack, quiet hours, a daily cap and a pause switch</li>
+            <li><b>keeps watch</b>: tray app, alerts by email, Telegram or Slack, quiet hours, a daily cap and a pause switch</li>
             <li><b>white-label</b>: two brand colours, light and dark</li>
           </ul>
           <p class="stack">stack: <span>Python</span><span>Flask</span><span>LLM APIs</span><span>OAuth</span><span>pytest</span><span>Windows tray app</span></p>
@@ -559,7 +579,7 @@ dialog{border-radius:16px;overflow:hidden}
       <div class="copy">
         <p class="cmd"><span class="a">~ $</span> ./gigsy --escrow</p>
         <h3 class="sr">Gigsy</h3><pre class="blk" data-blk="GIGSY" aria-hidden="true"></pre>
-        <div class="swap"><p class="job">Nobody wants to finish the work, <b>then chase the money.</b></p><div class="what"><p>An open-source bounty board for Cardano. Rewards are locked in an on-chain escrow script before the work starts, so the money is there when you finish.</p><div class="btns"><a class="k go" href="https://gigsy-demo.vercel.app" target="_blank" rel="noopener">open the demo</a><a class="k" href="https://github.com/Ennyw/Gigsy" target="_blank" rel="noopener">source</a></div><p class="tip m" aria-hidden="true">tap the screen to develop it</p></div></div>
+        <div class="swap"><p class="job">Nobody wants to finish the work, <b>then chase the money.</b></p><div class="what"><p>An open-source bounty board for Cardano. The reward can be locked in an on-chain escrow before the work begins, so the money is there when you finish. A working prototype on Cardano's test network.</p><div class="btns"><a class="k go" href="https://gigsy-demo.vercel.app" target="_blank" rel="noopener">open the demo</a><a class="k" href="https://github.com/Ennyw/Gigsy" target="_blank" rel="noopener">source</a></div><p class="tip m" aria-hidden="true">tap the screen to develop it</p></div></div>
       </div>
     </div></div>
   </section>
@@ -568,9 +588,8 @@ dialog{border-radius:16px;overflow:hidden}
     <div class="stage " data-stage="flask"><div class="pin">
       <div class="anchor" data-blocks><pre class="feed readout">$ npx compact-lab-mcp check hello.compact
 Compiling hello.compact          ok
-Artifacts verified      4 circuits
-Cost gate: PASSED
-max-k 11, 3.0 KB
+Artifacts verified       1 circuit
+storeMessage          k=6, 36 rows
 READY</pre></div>
       <div class="copy">
         <p class="cmd"><span class="a">~ $</span> npx compact-lab-mcp</p>
@@ -578,6 +597,29 @@ READY</pre></div>
         <div class="swap"><p class="job">Nobody wants to check <b>every contract by hand.</b></p><div class="what"><p>Gives AI coding agents real tools for Midnight's Compact language: compile, read the errors, measure circuit cost, and fail the build when a contract gets more expensive.</p><div class="btns"><a class="k go" href="https://www.npmjs.com/package/compact-lab-mcp" target="_blank" rel="noopener">on npm</a><a class="k" href="https://github.com/Ennyw/compact-lab-mcp" target="_blank" rel="noopener">source</a></div></div></div>
       </div>
     </div></div>
+  </section>
+
+  <!-- MORE -->
+  <section id="more">
+    <p class="label rv"><span class="a">//</span> also built</p>
+    <h2 class="sr">Also built</h2>
+    <pre class="blk rv" data-blk="AND ALSO" aria-hidden="true"></pre>
+    <div class="also">
+      <div class="rv">
+        <div class="art" tabindex="0" role="button" aria-label="1 in 100's front page. Activate to show the screenshot." data-light="img/1in100.webp" data-dark="img/1in100.webp" style="aspect-ratio:1120/630"></div>
+        <div class="art-cap"><span>1in100/home.png</span><span class="hint">hover to develop</span></div>
+        <h3>1 in 100</h3>
+        <p>A quiz where every question is harder than the last. Play the world online, or put it on the TV and let the family answer on their phones. The database is the referee, and you can check for yourself that a game wasn't rigged.</p>
+        <div class="btns"><a class="k go" href="https://1in100.vercel.app" target="_blank" rel="noopener">play it</a><a class="k" href="https://github.com/Ennyw/1-in-100" target="_blank" rel="noopener">source</a></div>
+      </div>
+      <div class="rv">
+        <div class="art" tabindex="0" role="button" aria-label="LovelaceLM title card. Activate to show the picture." data-light="img/lovelacelm.webp" data-dark="img/lovelacelm.webp" style="aspect-ratio:1120/630"></div>
+        <div class="art-cap"><span>lovelacelm/film.png</span><span class="hint">hover to develop</span></div>
+        <h3>LovelaceLM</h3>
+        <p>Small language models checked by a blockchain. The first runs entirely inside Cardano smart contracts. The second has 1.6 million weights, and every word it writes is proven on-chain with a zero-knowledge proof. A test-network experiment, not audited.</p>
+        <div class="btns"><a class="k go" href="https://github.com/Ennyw/lovelacelm" target="_blank" rel="noopener">see how it works</a></div>
+      </div>
+    </div>
   </section>
 
   <!-- ABOUT -->
@@ -589,13 +631,13 @@ READY</pre></div>
     <div class="about-grid">
     <div class="man rv">
       <div class="hd"><span>ELLIOT(1)</span><span>User Commands</span><span>ELLIOT(1)</span></div>
-      <h4>NAME</h4>
+      <h3>NAME</h3>
       <p class="in">elliot - self-taught software developer who finishes things</p>
-      <h4>SYNOPSIS</h4>
+      <h3>SYNOPSIS</h3>
       <p class="in">elliot <span class="a">--build</span> &lt;anything&gt; <span class="a">--ship</span> <span class="a">--test</span></p>
-      <h4>DESCRIPTION</h4>
+      <h3>DESCRIPTION</h3>
       <p class="in">I learned by shipping, which taught me the parts tutorials skip: packaging, updates, data that has to last for years, and what happens when things go wrong.</p>
-      <h4>OPTIONS</h4>
+      <h3>OPTIONS</h3>
       <dl>
         <dt>--finish</dt><dd>Installers, auto-updates, docs and a demo anyone can open, not just the code. If people can't install it, it isn't done.</dd>
         <dt>--test</dt><dd>Real-browser tests in CI on every push: storage across restarts, tampering, every page and a year of data, not only unit tests.</dd>
@@ -682,8 +724,8 @@ READY</pre></div>
 </div>
 </main>
 
-<div class="dock" aria-label="Sections">
-  <nav><a href="#top"><i>~</i>home</a><a href="#work"><i>01</i>work</a><a href="#about"><i>02</i>about</a><a href="#contact"><i>03</i>say hi</a></nav>
+<div class="dock">
+  <nav aria-label="Quick links"><a href="#top"><i>~</i>home</a><a href="#work"><i>01</i>work</a><a href="#about"><i>02</i>about</a><a href="#contact"><i>03</i>say hi</a></nav>
   <div class="bar" id="dockbar" aria-hidden="true"></div>
 </div>
 
@@ -697,8 +739,8 @@ READY</pre></div>
   </div>
 </footer>
 
-<dialog id="vd" aria-label="KC tour video">
-  <div class="vh"><span>kc-tour.mp4</span><button class="k" type="button" data-close>close</button></div>
+<dialog id="vd" aria-label="Video">
+  <div class="vh"><span id="vname">film.mp4</span><button class="k" type="button" data-close>close</button></div>
   <video id="vid" controls playsinline preload="none"></video>
 </dialog>
 
@@ -1099,6 +1141,7 @@ if('IntersectionObserver' in window&&!reduce){
 /* ---------- video ---------- */
 var dlg=document.getElementById('vd'),vid=document.getElementById('vid');
 [].forEach.call(document.querySelectorAll('[data-video]'),function(b){b.addEventListener('click',function(){
+  document.getElementById('vname').textContent=b.dataset.video.split('/').pop();
   if(vid.getAttribute('src')!==b.dataset.video)vid.src=b.dataset.video;
   if(dlg.showModal){dlg.showModal();vid.play().catch(function(){})}else location.href=b.dataset.video;
 })});
@@ -1149,7 +1192,7 @@ function decode(el){
 }
 if('IntersectionObserver' in window){
   var dio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){decode(e.target);dio.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
-  [].forEach.call(document.querySelectorAll('.label,.case h3,.man h4,.man .hd'),function(el){dio.observe(el)});
+  [].forEach.call(document.querySelectorAll('.label,.case h3,.man h3,.man .hd'),function(el){dio.observe(el)});
 }
 
 /* ---------- a spinning ascii torus ---------- */
@@ -1246,7 +1289,7 @@ var bootDone=new Promise(function(res){
   function run(start){
     html=start;pre.innerHTML=html;
     if(reduce)return finish();
-    var lines=[OK+'loading monospace fonts',OK+'mounting ~/projects ............ 2 found',OK+'compiling ascii renderer',OK+'waking up the cursor',''],t=0;
+    var lines=[OK+'loading monospace fonts',OK+'mounting ~/projects ............ 7 found',OK+'compiling ascii renderer',OK+'waking up the cursor',''],t=0;
     lines.forEach(function(l){t+=l?130:50;timers.push(setTimeout(function(){html+=l+'\n';pre.innerHTML=html},t))});
     for(var i=1;i<=24;i++)(function(i){timers.push(setTimeout(function(){pre.innerHTML=html+'['+'#'.repeat(i)+'.'.repeat(24-i)+'] '+Math.round(i/24*100)+'%'},t+i*18))})(i);
     timers.push(setTimeout(finish,t+24*18+220));
